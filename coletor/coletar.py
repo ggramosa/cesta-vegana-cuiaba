@@ -1,4 +1,4 @@
-# Coleta semanal de preços no Comper (loja Jardim Itália) e no Atacadão (loja Tijucal), em Cuiabá.
+# Coleta semanal de preços nas lojas de config/mercados.csv (Comper e Atacadão, em Cuiabá e Brasília).
 # Rodar com: python coletor/coletar.py
 #
 # Regras que sigo:
@@ -31,18 +31,12 @@ USER_AGENT = "cesta-vegana-cuiaba/1.0 (projeto de estudo; +https://github.com/gg
 INTERVALO = 3.0  # segundos entre uma página e outra
 
 COMPER = "https://www.comper.com.br"
-COMPER_LOJA_ID = "1590"  # Jardim Itália - 82, que entrega em Cuiabá e Várzea Grande
-COMPER_LOJA_NOME = "Jardim Itália - 82"
-
 ATACADAO = "https://www.atacadao.com.br"
-ATACADAO_SELLER = "atacadaobr927"  # loja Tijucal, em Cuiabá
-ATACADAO_LOJA_NOME = "Tijucal"
-CEP_CUIABA = "78050000"
 
 CAMPOS_PRECO = ["data", "mercado", "loja", "item", "produto_id", "produto", "preco", "disponivel", "quantidade"]
 CAMPOS_MONITOR = ["data", "mercado", "produto_buscado", "encontrados", "exemplo"]
 
-# Veganos industrializados que não entram na cesta porque quase nunca aparecem nas lojas de Cuiabá.
+# Veganos industrializados que não entram na cesta porque quase nunca aparecem nas lojas online.
 # Toda semana confiro se apareceram.
 VEGANOS_INDUSTRIALIZADOS = {
     "Tofu": ["tofu"],
@@ -59,10 +53,20 @@ VEGANOS_INDUSTRIALIZADOS = {
 @dataclass
 class Produto:
     item: str
-    mercado: str
+    rede: str
     produto_id: str
     caminho: str
     quantidade: float
+
+
+@dataclass
+class Mercado:
+    mercado: str   # id da loja nos dados, ex.: atacadao_asa_norte
+    rede: str      # comper ou atacadao
+    cidade: str
+    loja: str      # nome da loja como o site mostra
+    codigo: str    # id da loja no Comper, ou do vendedor no Atacadão
+    cep: str
 
 
 def sem_acento(texto: str) -> str:
@@ -73,9 +77,14 @@ def sem_acento(texto: str) -> str:
 def ler_produtos(caminho: Path = CONFIG / "produtos.csv") -> list[Produto]:
     with caminho.open(encoding="utf-8") as f:
         return [
-            Produto(l["item"], l["mercado"], l["produto_id"], l["caminho"], float(l["quantidade"]))
+            Produto(l["item"], l["rede"], l["produto_id"], l["caminho"], float(l["quantidade"]))
             for l in csv.DictReader(f)
         ]
+
+
+def ler_mercados(caminho: Path = CONFIG / "mercados.csv") -> list[Mercado]:
+    with caminho.open(encoding="utf-8") as f:
+        return [Mercado(**l) for l in csv.DictReader(f)]
 
 
 class Navegador:
@@ -150,24 +159,24 @@ def ler_pagina_comper(html: str) -> dict:
     }
 
 
-def coletar_comper(nav: Navegador, produtos: list[Produto], hoje: str) -> list[dict]:
-    cookie = json.dumps({"id": COMPER_LOJA_ID, "userSelected": True}, separators=(",", ":"))
+def coletar_comper(nav: Navegador, mercado: Mercado, produtos: list[Produto], hoje: str) -> list[dict]:
+    cookie = json.dumps({"id": mercado.codigo, "userSelected": True}, separators=(",", ":"))
     nav.sessao.cookies.set("st_335", cookie, domain="www.comper.com.br")
     linhas = []
     for p in produtos:
         html = nav.get(f"{COMPER}/produtos/{p.produto_id}/{p.caminho}").text
         info = ler_pagina_comper(html)
-        if info["loja"] != COMPER_LOJA_NOME:
-            raise RuntimeError(f"O Comper mostrou a loja {info['loja']!r} em vez de {COMPER_LOJA_NOME!r}")
+        if info["loja"] != mercado.loja:
+            raise RuntimeError(f"O Comper mostrou a loja {info['loja']!r} em vez de {mercado.loja!r}")
         linhas.append({
-            "data": hoje, "mercado": "comper", "loja": COMPER_LOJA_NOME, "item": p.item,
+            "data": hoje, "mercado": mercado.mercado, "loja": mercado.loja, "item": p.item,
             "produto_id": p.produto_id, "produto": info["produto"], "preco": info["preco"],
             "disponivel": int(info["disponivel"]), "quantidade": p.quantidade,
         })
     return linhas
 
 
-def monitorar_comper(nav: Navegador, hoje: str) -> list[dict]:
+def monitorar_comper(nav: Navegador, mercado: Mercado, hoje: str) -> list[dict]:
     """Procura os veganos industrializados no sitemap (o robots.txt bloqueia a busca do site)."""
     sitemap = nav.get(f"{COMPER}/sitemap.xml").text
     caminhos = re.findall(r"<loc>https://comper\.com\.br/produtos/(\d+/[^<]+)</loc>", sitemap)
@@ -179,19 +188,20 @@ def monitorar_comper(nav: Navegador, hoje: str) -> list[dict]:
             info = ler_pagina_comper(nav.get(f"{COMPER}/produtos/{caminho}").text)
             if info["disponivel"]:
                 encontrados.append(info["produto"])
-        linhas.append({"data": hoje, "mercado": "comper", "produto_buscado": nome,
+        linhas.append({"data": hoje, "mercado": mercado.mercado, "produto_buscado": nome,
                        "encontrados": len(encontrados), "exemplo": encontrados[0] if encontrados else ""})
     return linhas
 
 
 # ---------- Atacadão ----------
 
-def simular_atacadao(nav: Navegador, skus: list[str]) -> dict[str, dict]:
-    """Pergunta à loja Tijucal o preço de 1 unidade de cada produto (a mesma conta do carrinho do site)."""
+def simular_atacadao(nav: Navegador, mercado: Mercado, skus: list[str]) -> dict[str, dict]:
+    """Pergunta à loja o preço de 1 unidade de cada produto (a mesma conta do carrinho do site).
+    Em produto vendido a quilo, 1 unidade é a fração que o site usa (0,15 kg) e o produtos.csv já diz isso."""
     corpo = {
-        "items": [{"id": s, "quantity": 1, "seller": ATACADAO_SELLER} for s in skus],
+        "items": [{"id": s, "quantity": 1, "seller": mercado.codigo} for s in skus],
         "country": "BRA",
-        "postalCode": CEP_CUIABA,
+        "postalCode": mercado.cep,
     }
     resp = nav.post(f"{ATACADAO}/api/checkout/pub/orderForms/simulation?sc=1", json=corpo).json()
     return {
@@ -211,15 +221,15 @@ def nomes_atacadao(nav: Navegador, skus: list[str]) -> dict[str, str]:
     return nomes
 
 
-def coletar_atacadao(nav: Navegador, produtos: list[Produto], hoje: str) -> list[dict]:
+def coletar_atacadao(nav: Navegador, mercado: Mercado, produtos: list[Produto], hoje: str) -> list[dict]:
     skus = [p.produto_id for p in produtos]
-    precos = simular_atacadao(nav, skus)
+    precos = simular_atacadao(nav, mercado, skus)
     nomes = nomes_atacadao(nav, skus)
     linhas = []
     for p in produtos:
         info = precos.get(p.produto_id, {"preco": 0, "disponivel": False})
         linhas.append({
-            "data": hoje, "mercado": "atacadao", "loja": ATACADAO_LOJA_NOME, "item": p.item,
+            "data": hoje, "mercado": mercado.mercado, "loja": mercado.loja, "item": p.item,
             "produto_id": p.produto_id, "produto": nomes.get(p.produto_id, ""),
             "preco": info["preco"] if info["disponivel"] else None,
             "disponivel": int(info["disponivel"]), "quantidade": p.quantidade,
@@ -227,7 +237,7 @@ def coletar_atacadao(nav: Navegador, produtos: list[Produto], hoje: str) -> list
     return linhas
 
 
-def monitorar_atacadao(nav: Navegador, hoje: str) -> list[dict]:
+def monitorar_atacadao(nav: Navegador, mercado: Mercado, hoje: str) -> list[dict]:
     linhas = []
     for nome, termos in VEGANOS_INDUSTRIALIZADOS.items():
         achados: dict[str, str] = {}
@@ -240,9 +250,9 @@ def monitorar_atacadao(nav: Navegador, hoje: str) -> list[dict]:
                     achados[produto["items"][0]["itemId"]] = produto["productName"]
         disponiveis = []
         if achados:
-            precos = simular_atacadao(nav, list(achados))
+            precos = simular_atacadao(nav, mercado, list(achados))
             disponiveis = [achados[s] for s, i in precos.items() if i["disponivel"]]
-        linhas.append({"data": hoje, "mercado": "atacadao", "produto_buscado": nome,
+        linhas.append({"data": hoje, "mercado": mercado.mercado, "produto_buscado": nome,
                        "encontrados": len(disponiveis), "exemplo": disponiveis[0] if disponiveis else ""})
     return linhas
 
@@ -271,27 +281,27 @@ def main() -> int:
     teste = "--teste" in sys.argv
     hoje = date.today().isoformat()
     produtos = ler_produtos()
+    mercados = ler_mercados()
+    funcoes = {"comper": (coletar_comper, monitorar_comper), "atacadao": (coletar_atacadao, monitorar_atacadao)}
     nav = Navegador()
     falhas = 0
-    for mercado, coletar, monitorar in [
-        ("comper", coletar_comper, monitorar_comper),
-        ("atacadao", coletar_atacadao, monitorar_atacadao),
-    ]:
-        if not teste and ja_coletado(ARQ_PRECOS, hoje, mercado):
-            print(f"{mercado}: já coletado hoje")
+    for m in mercados:
+        if not teste and ja_coletado(ARQ_PRECOS, hoje, m.mercado):
+            print(f"{m.mercado}: já coletado hoje")
             continue
+        coletar, monitorar = funcoes[m.rede]
         try:
-            linhas = coletar(nav, [p for p in produtos if p.mercado == mercado], hoje)
-            monitor = monitorar(nav, hoje)
-        except Exception as erro:  # um mercado fora do ar não impede o outro
-            print(f"{mercado}: falhou ({erro})", file=sys.stderr)
+            linhas = coletar(nav, m, [p for p in produtos if p.rede == m.rede], hoje)
+            monitor = monitorar(nav, m, hoje)
+        except Exception as erro:  # uma loja fora do ar (ou que bloqueia o GitHub) não impede as outras
+            print(f"{m.mercado}: falhou ({erro})", file=sys.stderr)
             falhas += 1
             continue
         if not teste:
             acrescentar(ARQ_PRECOS, CAMPOS_PRECO, linhas)
             acrescentar(ARQ_MONITOR, CAMPOS_MONITOR, monitor)
-        print(f"{mercado}: {sum(l['disponivel'] for l in linhas)} de {len(linhas)} produtos à venda")
-    return 1 if falhas == 2 else 0
+        print(f"{m.mercado}: {sum(l['disponivel'] for l in linhas)} de {len(linhas)} produtos à venda")
+    return 1 if falhas == len(mercados) else 0
 
 
 if __name__ == "__main__":

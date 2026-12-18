@@ -52,4 +52,9 @@ def test_robots_do_comper_bloqueia_busca_e_libera_produtos():
 
 def test_todos_os_produtos_do_comper_tem_caminho():
     produtos = c.ler_produtos()
-    assert all(p.caminho for p in produtos if p.mercado == "comper")
+    assert all(p.caminho for p in produtos if p.rede == "comper")
+
+
+def test_cada_loja_tem_uma_rede_com_produtos():
+    redes = {p.rede for p in c.ler_produtos()}
+    assert all(m.rede in redes for m in c.ler_mercados())

@@ -1,48 +1,95 @@
-data,escopo,item,produto,preco_unit,onde
-2026-12-18,atacadao,acucar,Açúcar Da Barra Refinado 1kg,5.39,atacadao
-2026-12-18,atacadao,arroz,Arroz Branco Camil Tipo 1 5kg,5.38,atacadao
-2026-12-18,atacadao,banana,Banana Nanica 18kg,3.83,atacadao
-2026-12-18,atacadao,bebida_vegetal,Bebida de Amêndoa Cajueiro Nuts 1L,16.67,atacadao
-2026-12-18,atacadao,cafe,Café Pilão Vácuo 500g,45.8,atacadao
-2026-12-18,atacadao,feijao,Feijão Carioca Bulnez Tipo 1 1kg,5.99,atacadao
-2026-12-18,atacadao,frango,Filé de Peito de Frango Lar Congelado 1kg,15.9,atacadao
-2026-12-18,atacadao,grao_de_bico,Grão de Bico Pinduca 400g,18.72,atacadao
-2026-12-18,atacadao,leite,Leite Longa Vida Piracanjuba Com tampa Integral 1L,5.69,atacadao
-2026-12-18,atacadao,lentilha,Lentilha Mika 400g,24.95,atacadao
-2026-12-18,atacadao,macarrao,Macarrão de Sêmola Safra Espaguete 500g,4.3,atacadao
-2026-12-18,atacadao,maionese,Maionese Hellmann’s 250g,37.96,atacadao
-2026-12-18,atacadao,oleo,Óleo de Soja Liza 900ml,7.32,atacadao
-2026-12-18,atacadao,ovos,Ovo Branco Grande Polpa 12 un,12.15,atacadao
-2026-12-18,atacadao,tomate,Tomate Salada 17Kg,15.24,atacadao
-2026-12-18,comper,acucar,Açúcar Refinado Da Barra 1Kg,5.69,comper
-2026-12-18,comper,arroz,Arroz Branco Tipo 1 Camil 5kg,5.9,comper
-2026-12-18,comper,banana,Banana Prata In Natura Kg,13.9,comper
-2026-12-18,comper,bebida_vegetal,Bebida Vegetal A Tal da Castanha Base de Castanha de Caju e Coco 1 Litro,24.9,comper
-2026-12-18,comper,cafe,Café Caboclo Extra Forte Vácuo 500g,41.8,comper
-2026-12-18,comper,carne_moida,Carne Moída de Dianteiro Bovino,40.98,comper
-2026-12-18,comper,frango,Filé de Peito de Frango Sadia sem Osso e sem Pele 1kg,24.99,comper
-2026-12-18,comper,grao_de_bico,Grão de Bico Yoki 400g,31.22,comper
-2026-12-18,comper,leite,Leite Italac Uht Integral 1 Litro,6.49,comper
-2026-12-18,comper,lentilha,Lentilha Yoki Tipo 2 400g,35.72,comper
-2026-12-18,comper,macarrao,Macarrão Galo Massa de Sêmola Espaguete 8 500g,10.38,comper
-2026-12-18,comper,maionese,Maionese Hellmann's Squeeze 335g,56.69,comper
-2026-12-18,comper,maionese_vegana,Maionese Hellmann's Vegana 335g,62.66,comper
-2026-12-18,comper,oleo,Óleo de Soja Concórdia 900ml,8.61,comper
-2026-12-18,comper,tomate,Tomate Salada Kg,22.9,comper
-2026-12-18,cuiaba,acucar,Açúcar Da Barra Refinado 1kg,5.39,atacadao
-2026-12-18,cuiaba,arroz,Arroz Branco Camil Tipo 1 5kg,5.38,atacadao
-2026-12-18,cuiaba,banana,Banana Nanica 18kg,3.83,atacadao
-2026-12-18,cuiaba,bebida_vegetal,Bebida de Amêndoa Cajueiro Nuts 1L,16.67,atacadao
-2026-12-18,cuiaba,cafe,Café Caboclo Extra Forte Vácuo 500g,41.8,comper
-2026-12-18,cuiaba,carne_moida,Carne Moída de Dianteiro Bovino,40.98,comper
-2026-12-18,cuiaba,feijao,Feijão Carioca Bulnez Tipo 1 1kg,5.99,atacadao
-2026-12-18,cuiaba,frango,Filé de Peito de Frango Lar Congelado 1kg,15.9,atacadao
-2026-12-18,cuiaba,grao_de_bico,Grão de Bico Pinduca 400g,18.72,atacadao
-2026-12-18,cuiaba,leite,Leite Longa Vida Piracanjuba Com tampa Integral 1L,5.69,atacadao
-2026-12-18,cuiaba,lentilha,Lentilha Mika 400g,24.95,atacadao
-2026-12-18,cuiaba,macarrao,Macarrão de Sêmola Safra Espaguete 500g,4.3,atacadao
-2026-12-18,cuiaba,maionese,Maionese Hellmann’s 250g,37.96,atacadao
-2026-12-18,cuiaba,maionese_vegana,Maionese Hellmann's Vegana 335g,62.66,comper
-2026-12-18,cuiaba,oleo,Óleo de Soja Liza 900ml,7.32,atacadao
-2026-12-18,cuiaba,ovos,Ovo Branco Grande Polpa 12 un,12.15,atacadao
-2026-12-18,cuiaba,tomate,Tomate Salada 17Kg,15.24,atacadao
+data,escopo,tipo,cidade,item,produto,preco_unit,onde
+2026-12-18,atacadao_asa_norte,loja,brasilia,acucar,Açúcar Da Barra Refinado 1kg,5.39,atacadao_asa_norte
+2026-12-18,atacadao_asa_norte,loja,brasilia,arroz,Arroz Branco Camil Tipo 1 5kg,5.5,atacadao_asa_norte
+2026-12-18,atacadao_asa_norte,loja,brasilia,banana,Banana Nanica 18kg,4.0,atacadao_asa_norte
+2026-12-18,atacadao_asa_norte,loja,brasilia,bebida_vegetal,Bebida A Tal da Castanha Amêndoa 1L,21.99,atacadao_asa_norte
+2026-12-18,atacadao_asa_norte,loja,brasilia,cafe,Café 3 Corações Tradicional - Vácuo 500g,43.8,atacadao_asa_norte
+2026-12-18,atacadao_asa_norte,loja,brasilia,carne_moida,Carne Bovina Moída Chuletão Congelada 500g,19.8,atacadao_asa_norte
+2026-12-18,atacadao_asa_norte,loja,brasilia,feijao,Feijão Carioca Dona Dê Tipo 1 1kg,7.69,atacadao_asa_norte
+2026-12-18,atacadao_asa_norte,loja,brasilia,frango,Filé de Peito de Frango Super Frango Congelado 1kg,18.99,atacadao_asa_norte
+2026-12-18,atacadao_asa_norte,loja,brasilia,grao_de_bico,Grão-de-Bico Kicaldo 500g,11.98,atacadao_asa_norte
+2026-12-18,atacadao_asa_norte,loja,brasilia,leite,Leite Longa Vida Piracanjuba Com tampa Integral 1L,4.69,atacadao_asa_norte
+2026-12-18,atacadao_asa_norte,loja,brasilia,lentilha,Lentilha Kicaldo 500g,20.78,atacadao_asa_norte
+2026-12-18,atacadao_asa_norte,loja,brasilia,macarrao,Macarrão de Sêmola Safra Espaguete 500g,5.18,atacadao_asa_norte
+2026-12-18,atacadao_asa_norte,loja,brasilia,maionese,Maionese Hellmann’s 250g,37.96,atacadao_asa_norte
+2026-12-18,atacadao_asa_norte,loja,brasilia,oleo,Óleo de Soja Soya 900ml,7.72,atacadao_asa_norte
+2026-12-18,atacadao_asa_norte,loja,brasilia,ovos,Ovo Branco Grande 30 un,10.6,atacadao_asa_norte
+2026-12-18,atacadao_sia,loja,brasilia,acucar,Açúcar União Refinado 1kg,5.9,atacadao_sia
+2026-12-18,atacadao_sia,loja,brasilia,arroz,Arroz Tio João Agulhinha - Tipo 1 5kg,7.58,atacadao_sia
+2026-12-18,atacadao_sia,loja,brasilia,banana,Banana Nanica Quilo,4.53,atacadao_sia
+2026-12-18,atacadao_sia,loja,brasilia,bebida_vegetal,Bebida A Tal da Castanha Amêndoa 1L,21.99,atacadao_sia
+2026-12-18,atacadao_sia,loja,brasilia,cafe,Café Pilão Vácuo 500g,63.98,atacadao_sia
+2026-12-18,atacadao_sia,loja,brasilia,carne_moida,Carne Bovina Moída Tudbom Congelada 500g,25.8,atacadao_sia
+2026-12-18,atacadao_sia,loja,brasilia,feijao,Feijão Carioca Dona Dê Tipo 1 1kg,7.69,atacadao_sia
+2026-12-18,atacadao_sia,loja,brasilia,frango,Filé de Peito de Frango Seara Congelado 1kg,19.8,atacadao_sia
+2026-12-18,atacadao_sia,loja,brasilia,grao_de_bico,Grão-de-Bico Kicaldo 500g,11.98,atacadao_sia
+2026-12-18,atacadao_sia,loja,brasilia,leite,Leite Longa Vida Piracanjuba Com tampa Integral 1L,4.69,atacadao_sia
+2026-12-18,atacadao_sia,loja,brasilia,lentilha,Lentilha Kicaldo 500g,20.78,atacadao_sia
+2026-12-18,atacadao_sia,loja,brasilia,macarrao,Macarrão de Sêmola Safra Espaguete 500g,5.18,atacadao_sia
+2026-12-18,atacadao_sia,loja,brasilia,maionese,Maionese Hellmann’s 250g,37.96,atacadao_sia
+2026-12-18,atacadao_sia,loja,brasilia,oleo,Óleo de Soja Soya 900ml,7.72,atacadao_sia
+2026-12-18,atacadao_sia,loja,brasilia,ovos,Ovo Branco Grande 30 un,10.6,atacadao_sia
+2026-12-18,atacadao_sia,loja,brasilia,tomate,Tomate Salada Quilo,15.53,atacadao_sia
+2026-12-18,brasilia,cidade,brasilia,acucar,Açúcar Da Barra Refinado 1kg,5.39,atacadao_asa_norte
+2026-12-18,brasilia,cidade,brasilia,arroz,Arroz Branco Camil Tipo 1 5kg,5.5,atacadao_asa_norte
+2026-12-18,brasilia,cidade,brasilia,banana,Banana Nanica 18kg,4.0,atacadao_asa_norte
+2026-12-18,brasilia,cidade,brasilia,bebida_vegetal,Bebida A Tal da Castanha Amêndoa 1L,21.99,atacadao_asa_norte
+2026-12-18,brasilia,cidade,brasilia,cafe,Café 3 Corações Tradicional - Vácuo 500g,43.8,atacadao_asa_norte
+2026-12-18,brasilia,cidade,brasilia,carne_moida,Carne Bovina Moída Chuletão Congelada 500g,19.8,atacadao_asa_norte
+2026-12-18,brasilia,cidade,brasilia,feijao,Feijão Carioca Dona Dê Tipo 1 1kg,7.69,atacadao_asa_norte
+2026-12-18,brasilia,cidade,brasilia,frango,Filé de Peito de Frango Super Frango Congelado 1kg,18.99,atacadao_asa_norte
+2026-12-18,brasilia,cidade,brasilia,grao_de_bico,Grão-de-Bico Kicaldo 500g,11.98,atacadao_asa_norte
+2026-12-18,brasilia,cidade,brasilia,leite,Leite Longa Vida Piracanjuba Com tampa Integral 1L,4.69,atacadao_asa_norte
+2026-12-18,brasilia,cidade,brasilia,lentilha,Lentilha Kicaldo 500g,20.78,atacadao_asa_norte
+2026-12-18,brasilia,cidade,brasilia,macarrao,Macarrão de Sêmola Safra Espaguete 500g,5.18,atacadao_asa_norte
+2026-12-18,brasilia,cidade,brasilia,maionese,Maionese Hellmann’s 250g,37.96,atacadao_asa_norte
+2026-12-18,brasilia,cidade,brasilia,oleo,Óleo de Soja Soya 900ml,7.72,atacadao_asa_norte
+2026-12-18,brasilia,cidade,brasilia,ovos,Ovo Branco Grande 30 un,10.6,atacadao_asa_norte
+2026-12-18,brasilia,cidade,brasilia,tomate,Tomate Salada Quilo,15.53,atacadao_sia
+2026-12-18,atacadao_cuiaba,loja,cuiaba,acucar,Açúcar Da Barra Refinado 1kg,5.39,atacadao_cuiaba
+2026-12-18,atacadao_cuiaba,loja,cuiaba,arroz,Arroz Branco Camil Tipo 1 5kg,5.38,atacadao_cuiaba
+2026-12-18,atacadao_cuiaba,loja,cuiaba,banana,Banana Nanica 18kg,3.83,atacadao_cuiaba
+2026-12-18,atacadao_cuiaba,loja,cuiaba,bebida_vegetal,Bebida de Amêndoa Cajueiro Nuts 1L,16.67,atacadao_cuiaba
+2026-12-18,atacadao_cuiaba,loja,cuiaba,cafe,Café Pilão Vácuo 500g,45.8,atacadao_cuiaba
+2026-12-18,atacadao_cuiaba,loja,cuiaba,feijao,Feijão Carioca Bulnez Tipo 1 1kg,5.99,atacadao_cuiaba
+2026-12-18,atacadao_cuiaba,loja,cuiaba,frango,Filé de Peito de Frango Lar Congelado 1kg,15.9,atacadao_cuiaba
+2026-12-18,atacadao_cuiaba,loja,cuiaba,grao_de_bico,Grão de Bico Pinduca 400g,18.72,atacadao_cuiaba
+2026-12-18,atacadao_cuiaba,loja,cuiaba,leite,Leite Longa Vida Piracanjuba Com tampa Integral 1L,5.69,atacadao_cuiaba
+2026-12-18,atacadao_cuiaba,loja,cuiaba,lentilha,Lentilha Mika 400g,24.95,atacadao_cuiaba
+2026-12-18,atacadao_cuiaba,loja,cuiaba,macarrao,Macarrão de Sêmola Safra Espaguete 500g,4.3,atacadao_cuiaba
+2026-12-18,atacadao_cuiaba,loja,cuiaba,maionese,Maionese Hellmann’s 250g,37.96,atacadao_cuiaba
+2026-12-18,atacadao_cuiaba,loja,cuiaba,oleo,Óleo de Soja Liza 900ml,7.32,atacadao_cuiaba
+2026-12-18,atacadao_cuiaba,loja,cuiaba,ovos,Ovo Branco Grande Polpa 12 un,12.15,atacadao_cuiaba
+2026-12-18,atacadao_cuiaba,loja,cuiaba,tomate,Tomate Salada 17Kg,15.24,atacadao_cuiaba
+2026-12-18,comper_cuiaba,loja,cuiaba,acucar,Açúcar Refinado Da Barra 1Kg,5.69,comper_cuiaba
+2026-12-18,comper_cuiaba,loja,cuiaba,arroz,Arroz Branco Tipo 1 Camil 5kg,5.9,comper_cuiaba
+2026-12-18,comper_cuiaba,loja,cuiaba,banana,Banana Prata In Natura Kg,13.9,comper_cuiaba
+2026-12-18,comper_cuiaba,loja,cuiaba,bebida_vegetal,Bebida Vegetal A Tal da Castanha Base de Castanha de Caju e Coco 1 Litro,24.9,comper_cuiaba
+2026-12-18,comper_cuiaba,loja,cuiaba,cafe,Café Caboclo Extra Forte Vácuo 500g,41.8,comper_cuiaba
+2026-12-18,comper_cuiaba,loja,cuiaba,carne_moida,Carne Moída de Dianteiro Bovino,40.98,comper_cuiaba
+2026-12-18,comper_cuiaba,loja,cuiaba,frango,Filé de Peito de Frango Sadia sem Osso e sem Pele 1kg,24.99,comper_cuiaba
+2026-12-18,comper_cuiaba,loja,cuiaba,grao_de_bico,Grão de Bico Yoki 400g,31.22,comper_cuiaba
+2026-12-18,comper_cuiaba,loja,cuiaba,leite,Leite Italac Uht Integral 1 Litro,6.49,comper_cuiaba
+2026-12-18,comper_cuiaba,loja,cuiaba,lentilha,Lentilha Yoki Tipo 2 400g,35.72,comper_cuiaba
+2026-12-18,comper_cuiaba,loja,cuiaba,macarrao,Macarrão Galo Massa de Sêmola Espaguete 8 500g,10.38,comper_cuiaba
+2026-12-18,comper_cuiaba,loja,cuiaba,maionese,Maionese Hellmann's Squeeze 335g,56.69,comper_cuiaba
+2026-12-18,comper_cuiaba,loja,cuiaba,maionese_vegana,Maionese Hellmann's Vegana 335g,62.66,comper_cuiaba
+2026-12-18,comper_cuiaba,loja,cuiaba,oleo,Óleo de Soja Concórdia 900ml,8.61,comper_cuiaba
+2026-12-18,comper_cuiaba,loja,cuiaba,tomate,Tomate Salada Kg,22.9,comper_cuiaba
+2026-12-18,cuiaba,cidade,cuiaba,acucar,Açúcar Da Barra Refinado 1kg,5.39,atacadao_cuiaba
+2026-12-18,cuiaba,cidade,cuiaba,arroz,Arroz Branco Camil Tipo 1 5kg,5.38,atacadao_cuiaba
+2026-12-18,cuiaba,cidade,cuiaba,banana,Banana Nanica 18kg,3.83,atacadao_cuiaba
+2026-12-18,cuiaba,cidade,cuiaba,bebida_vegetal,Bebida de Amêndoa Cajueiro Nuts 1L,16.67,atacadao_cuiaba
+2026-12-18,cuiaba,cidade,cuiaba,cafe,Café Caboclo Extra Forte Vácuo 500g,41.8,comper_cuiaba
+2026-12-18,cuiaba,cidade,cuiaba,carne_moida,Carne Moída de Dianteiro Bovino,40.98,comper_cuiaba
+2026-12-18,cuiaba,cidade,cuiaba,feijao,Feijão Carioca Bulnez Tipo 1 1kg,5.99,atacadao_cuiaba
+2026-12-18,cuiaba,cidade,cuiaba,frango,Filé de Peito de Frango Lar Congelado 1kg,15.9,atacadao_cuiaba
+2026-12-18,cuiaba,cidade,cuiaba,grao_de_bico,Grão de Bico Pinduca 400g,18.72,atacadao_cuiaba
+2026-12-18,cuiaba,cidade,cuiaba,leite,Leite Longa Vida Piracanjuba Com tampa Integral 1L,5.69,atacadao_cuiaba
+2026-12-18,cuiaba,cidade,cuiaba,lentilha,Lentilha Mika 400g,24.95,atacadao_cuiaba
+2026-12-18,cuiaba,cidade,cuiaba,macarrao,Macarrão de Sêmola Safra Espaguete 500g,4.3,atacadao_cuiaba
+2026-12-18,cuiaba,cidade,cuiaba,maionese,Maionese Hellmann’s 250g,37.96,atacadao_cuiaba
+2026-12-18,cuiaba,cidade,cuiaba,maionese_vegana,Maionese Hellmann's Vegana 335g,62.66,comper_cuiaba
+2026-12-18,cuiaba,cidade,cuiaba,oleo,Óleo de Soja Liza 900ml,7.32,atacadao_cuiaba
+2026-12-18,cuiaba,cidade,cuiaba,ovos,Ovo Branco Grande Polpa 12 un,12.15,atacadao_cuiaba
+2026-12-18,cuiaba,cidade,cuiaba,tomate,Tomate Salada 17Kg,15.24,atacadao_cuiaba

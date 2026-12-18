@@ -1,11 +1,20 @@
-data,escopo,par,comum,vegano,unidade,comum_preco_unit,vegano_preco_unit,diferenca_pct,comum_preco_100g_proteina,vegano_preco_100g_proteina,comum_qtd_mes,vegano_qtd_mes,comum_mes,vegano_mes
-2026-12-18,atacadao,leite,Leite integral,Bebida vegetal,L,5.69,16.67,193.0,,,4.0,4.0,22.76,66.68
-2026-12-18,atacadao,proteina_2,Peito de frango,Grão-de-bico,kg,15.9,18.72,17.7,7.4,8.83,1.5,1.521,23.85,28.47
-2026-12-18,comper,leite,Leite integral,Bebida vegetal,L,6.49,24.9,283.7,,,4.0,4.0,25.96,99.6
-2026-12-18,comper,maionese,Maionese,Maionese vegana,kg,56.69,62.66,10.5,,,0.5,0.5,28.34,31.33
-2026-12-18,comper,proteina_1,Carne moída bovina,Lentilha,kg,40.98,35.72,-12.8,20.49,15.4,1.5,1.293,61.47,46.19
-2026-12-18,comper,proteina_2,Peito de frango,Grão-de-bico,kg,24.99,31.22,24.9,11.62,14.73,1.5,1.521,37.48,47.49
-2026-12-18,cuiaba,leite,Leite integral,Bebida vegetal,L,5.69,16.67,193.0,,,4.0,4.0,22.76,66.68
-2026-12-18,cuiaba,maionese,Maionese,Maionese vegana,kg,37.96,62.66,65.1,,,0.5,0.5,18.98,31.33
-2026-12-18,cuiaba,proteina_1,Carne moída bovina,Lentilha,kg,40.98,24.95,-39.1,20.49,10.75,1.5,1.293,61.47,32.26
-2026-12-18,cuiaba,proteina_2,Peito de frango,Grão-de-bico,kg,15.9,18.72,17.7,7.4,8.83,1.5,1.521,23.85,28.47
+data,escopo,tipo,cidade,par,comum,vegano,unidade,comum_preco_unit,vegano_preco_unit,diferenca_pct,comum_preco_100g_proteina,vegano_preco_100g_proteina,comum_qtd_mes,vegano_qtd_mes,comum_mes,vegano_mes
+2026-12-18,atacadao_asa_norte,loja,brasilia,leite,Leite integral,Bebida vegetal,L,4.69,21.99,368.9,,,4.0,4.0,18.76,87.96
+2026-12-18,atacadao_asa_norte,loja,brasilia,proteina_1,Carne moída bovina,Lentilha,kg,19.8,20.78,4.9,9.9,8.96,1.5,1.293,29.7,26.87
+2026-12-18,atacadao_asa_norte,loja,brasilia,proteina_2,Peito de frango,Grão-de-bico,kg,18.99,11.98,-36.9,8.83,5.65,1.5,1.521,28.48,18.22
+2026-12-18,atacadao_sia,loja,brasilia,leite,Leite integral,Bebida vegetal,L,4.69,21.99,368.9,,,4.0,4.0,18.76,87.96
+2026-12-18,atacadao_sia,loja,brasilia,proteina_1,Carne moída bovina,Lentilha,kg,25.8,20.78,-19.5,12.9,8.96,1.5,1.293,38.7,26.87
+2026-12-18,atacadao_sia,loja,brasilia,proteina_2,Peito de frango,Grão-de-bico,kg,19.8,11.98,-39.5,9.21,5.65,1.5,1.521,29.7,18.22
+2026-12-18,brasilia,cidade,brasilia,leite,Leite integral,Bebida vegetal,L,4.69,21.99,368.9,,,4.0,4.0,18.76,87.96
+2026-12-18,brasilia,cidade,brasilia,proteina_1,Carne moída bovina,Lentilha,kg,19.8,20.78,4.9,9.9,8.96,1.5,1.293,29.7,26.87
+2026-12-18,brasilia,cidade,brasilia,proteina_2,Peito de frango,Grão-de-bico,kg,18.99,11.98,-36.9,8.83,5.65,1.5,1.521,28.48,18.22
+2026-12-18,atacadao_cuiaba,loja,cuiaba,leite,Leite integral,Bebida vegetal,L,5.69,16.67,193.0,,,4.0,4.0,22.76,66.68
+2026-12-18,atacadao_cuiaba,loja,cuiaba,proteina_2,Peito de frango,Grão-de-bico,kg,15.9,18.72,17.7,7.4,8.83,1.5,1.521,23.85,28.47
+2026-12-18,comper_cuiaba,loja,cuiaba,leite,Leite integral,Bebida vegetal,L,6.49,24.9,283.7,,,4.0,4.0,25.96,99.6
+2026-12-18,comper_cuiaba,loja,cuiaba,maionese,Maionese,Maionese vegana,kg,56.69,62.66,10.5,,,0.5,0.5,28.34,31.33
+2026-12-18,comper_cuiaba,loja,cuiaba,proteina_1,Carne moída bovina,Lentilha,kg,40.98,35.72,-12.8,20.49,15.4,1.5,1.293,61.47,46.19
+2026-12-18,comper_cuiaba,loja,cuiaba,proteina_2,Peito de frango,Grão-de-bico,kg,24.99,31.22,24.9,11.62,14.73,1.5,1.521,37.48,47.49
+2026-12-18,cuiaba,cidade,cuiaba,leite,Leite integral,Bebida vegetal,L,5.69,16.67,193.0,,,4.0,4.0,22.76,66.68
+2026-12-18,cuiaba,cidade,cuiaba,maionese,Maionese,Maionese vegana,kg,37.96,62.66,65.1,,,0.5,0.5,18.98,31.33
+2026-12-18,cuiaba,cidade,cuiaba,proteina_1,Carne moída bovina,Lentilha,kg,40.98,24.95,-39.1,20.49,10.75,1.5,1.293,61.47,32.26
+2026-12-18,cuiaba,cidade,cuiaba,proteina_2,Peito de frango,Grão-de-bico,kg,15.9,18.72,17.7,7.4,8.83,1.5,1.521,23.85,28.47

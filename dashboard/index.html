@@ -30,7 +30,11 @@
   .topo { display: flex; justify-content: space-between; gap: 16px; padding: 18px 0 14px; border-bottom: 1px solid var(--tinta); font-size: 13px; color: var(--tinta-2); }
   .topo b { color: var(--tinta); font-weight: 600; }
 
-  h1 { font: 600 clamp(32px, 6vw, 46px)/1.1 var(--serif); letter-spacing: -.015em; margin: 40px 0 16px; }
+  .cidades { display: flex; gap: 24px; margin-top: 28px; font-size: 15px; }
+  .cidades a { text-decoration: none; color: var(--tinta-2); padding-bottom: 4px; border-bottom: 2px solid transparent; }
+  .cidades a:hover { color: var(--tinta); }
+  .cidades a[aria-current="page"] { color: var(--tinta); font-weight: 600; border-bottom-color: var(--tinta); }
+  h1 { font: 600 clamp(32px, 6vw, 46px)/1.1 var(--serif); letter-spacing: -.015em; margin: 24px 0 16px; }
   .linha-fina { font: 400 21px/1.45 var(--serif); color: var(--tinta-2); margin: 0 0 32px; }
 
   .placar { display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: 1px solid var(--linha); border-bottom: 1px solid var(--linha); margin-bottom: 56px; }
@@ -103,9 +107,10 @@
 <body>
 <div class="pagina">
   <div class="topo">
-    <span><b>Cesta vegana × cesta comum</b> · Cuiabá, MT</span>
+    <span><b>Cesta vegana × cesta comum</b></span>
     <span id="atualizado"></span>
   </div>
+  <nav class="cidades" id="cidades" aria-label="Cidade"></nav>
 
   <h1 id="titulo"></h1>
   <p class="linha-fina" id="linha-fina"></p>
@@ -121,14 +126,20 @@
 
   <section>
     <h2>Troca por troca</h2>
-    <p class="explica">Preço do produto mais barato à venda nas duas lojas. Nas proteínas, a comparação justa é por 100 g de proteína, porque 1 kg de lentilha não rende o mesmo que 1 kg de carne.</p>
+    <p class="explica">Preço do produto mais barato à venda nas lojas da cidade. Nas proteínas, a comparação justa é por 100 g de proteína, porque 1 kg de lentilha não rende o mesmo que 1 kg de carne.</p>
     <table id="trocas"></table>
   </section>
 
   <section>
-    <h2>Em cada mercado</h2>
+    <h2>Em cada loja</h2>
     <p class="explica">A conta muda de loja para loja, porque cada uma tem produtos diferentes à venda. Só entram as trocas que a loja tinha dos dois lados.</p>
     <table id="mercados"></table>
+  </section>
+
+  <section>
+    <h2>Entre as cidades</h2>
+    <p class="explica" id="entre-explica">A mesma cesta, com o melhor preço de cada cidade na coleta mais recente.</p>
+    <table id="cidades-tabela"></table>
   </section>
 
   <section>
@@ -139,7 +150,7 @@
 
   <section>
     <h2>O que não dá para comprar</h2>
-    <p class="explica">Toda semana procuro estes produtos nas duas lojas online. Enquanto não aparecem, a cesta vegana daqui fica só com comida comum.</p>
+    <p class="explica">Toda semana procuro estes produtos nas lojas online da cidade. Enquanto não aparecem, a cesta vegana daqui fica só com comida comum.</p>
     <ul class="faltas" id="faltas"></ul>
   </section>
 
@@ -157,7 +168,7 @@
     <p>Uma troca só conta quando os dois lados estão à venda naquela semana. Assim as duas cestas são sempre comparadas com as mesmas trocas. De cada item, uso o produto mais barato por kg ou litro entre os que acompanho.</p>
   </section>
 
-  <footer>Preços das lojas online do Comper (Jardim Itália) e do Atacadão (Tijucal). Feito com Python, SQLite e SQL. <a href="https://github.com/ggramosa/cesta-vegana-cuiaba">Código no GitHub</a>.</footer>
+  <footer><span id="fontes"></span> Feito com Python, SQLite e SQL. <a href="https://github.com/ggramosa/cesta-vegana-cuiaba">Código no GitHub</a>.</footer>
 </div>
 <div class="tip" id="tip"></div>
 
@@ -170,8 +181,10 @@ const pct = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toLocaleString
 const dataBR = s => new Date(s + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
 const dataCurta = s => new Date(s + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' }).replace('.', '');
 const $ = id => document.getElementById(id);
-const ultima = D.atualizado_em;
 
+const CIDADE = { cuiaba: 'Cuiabá', brasilia: 'Brasília' };
+const REDE = { comper: 'Comper', atacadao: 'Atacadão' };
+const LOJA = Object.fromEntries(D.mercados.map(m => [m.mercado, { ...m, nome: `${REDE[m.rede]}, ${m.loja}` }]));
 const TROCA = {
   leite: 'Leite por bebida vegetal',
   maionese: 'Maionese pela vegana',
@@ -179,7 +192,8 @@ const TROCA = {
   proteina_2: 'Frango por grão-de-bico',
   proteina_3: 'Ovos por proteína de soja',
 };
-const MERCADO = { cuiaba: 'Melhor preço de Cuiabá', comper: 'Comper, Jardim Itália', atacadao: 'Atacadão, Tijucal' };
+const cidades = Object.keys(CIDADE).filter(c => D.evolucao.some(e => e.cidade === c));
+const ultimaDe = c => D.evolucao.filter(e => e.cidade === c).map(e => e.data).sort().pop();
 
 const tip = $('tip');
 function dica(node, html) {
@@ -189,132 +203,168 @@ function dica(node, html) {
   node.addEventListener('mouseleave', () => tip.style.opacity = 0);
 }
 
-const cesta = D.cestas.find(c => c.escopo === 'cuiaba' && c.data === ultima);
-const usados = cesta.pares_lista.split(', ');
-const pares = D.pares.filter(p => p.escopo === 'cuiaba' && p.data === ultima);
-const trocas = pares.filter(p => usados.includes(p.par))
-  .map(p => ({ ...p, delta: Math.round((p.vegano_mes - p.comum_mes) * 100) / 100 }))
-  .sort((a, b) => b.delta - a.delta);
+function desenhar(cidade) {
+  const ultima = ultimaDe(cidade);
+  const nomeCidade = CIDADE[cidade];
+  const lojasCidade = D.mercados.filter(m => m.cidade === cidade).map(m => m.mercado);
+  const cesta = D.cestas.find(c => c.escopo === cidade && c.data === ultima);
+  const usados = cesta.pares_lista.split(', ');
+  const pares = D.pares.filter(p => p.escopo === cidade && p.data === ultima);
+  const trocas = pares.filter(p => usados.includes(p.par))
+    .map(p => ({ ...p, delta: Math.round((p.vegano_mes - p.comum_mes) * 100) / 100 }))
+    .sort((a, b) => b.delta - a.delta);
+  const semanas = D.evolucao.filter(e => e.cidade === cidade).length;
 
-// título e linha fina, escritos a partir dos números da semana
-$('atualizado').innerHTML = `Coleta de <b>${dataBR(ultima)}</b> · ${D.coletas} ${D.coletas === 1 ? 'semana' : 'semanas'} de dados`;
-const dif = cesta.cesta_vegana - cesta.cesta_comum;
-$('titulo').textContent = dif >= 0
-  ? `Em Cuiabá, a cesta vegana sai ${pct(cesta.diferenca_pct).replace('+', '')} mais cara`
-  : `Em Cuiabá, a cesta vegana sai ${pct(cesta.diferenca_pct).replace('−', '')} mais barata`;
-const sobe = trocas[0], desce = [...trocas].reverse().find(t => t.delta < 0);
-let fina = `${TROCA[sobe.par]} é o que mais pesa: soma ${brl(sobe.delta)} na compra do mês.`;
-if (desce) fina += ` ${TROCA[desce.par]} vai no sentido contrário e economiza ${brl(-desce.delta)}.`;
-$('linha-fina').textContent = fina;
+  document.title = `Cesta vegana × cesta comum em ${nomeCidade}`;
+  $('cidades').innerHTML = cidades.map(c => `<a href="#${c}"${c === cidade ? ' aria-current="page"' : ''}>${CIDADE[c]}</a>`).join('');
+  $('atualizado').innerHTML = `Coleta de <b>${dataBR(ultima)}</b> · ${semanas} ${semanas === 1 ? 'semana' : 'semanas'} de dados`;
 
-$('placar').innerHTML = `
-  <div><div class="rot"><i class="marca" style="background:var(--comum)"></i>Cesta comum, por mês</div><div class="num">${brl(cesta.cesta_comum)}</div></div>
-  <div><div class="rot"><i class="marca" style="background:var(--vegana)"></i>Cesta vegana, por mês</div><div class="num">${brl(cesta.cesta_vegana)}</div></div>
-  <div><div class="rot">Diferença</div><div class="num">${brlSinal(dif)}</div></div>`;
+  // título e linha fina, escritos a partir dos números da semana
+  const dif = cesta.cesta_vegana - cesta.cesta_comum;
+  $('titulo').textContent = `Em ${nomeCidade}, a cesta vegana sai ${pct(cesta.diferenca_pct).replace(/[+−]/, '')} mais ${dif >= 0 ? 'cara' : 'barata'}`;
+  const sobe = trocas[0], desce = [...trocas].reverse().find(t => t.delta < 0);
+  let fina = `${TROCA[sobe.par]} é o que mais pesa: soma ${brl(sobe.delta)} na compra do mês.`;
+  if (desce) fina += ` ${TROCA[desce.par]} vai no sentido contrário e economiza ${brl(-desce.delta)}.`;
+  $('linha-fina').textContent = fina;
 
-// cascata: da cesta comum à vegana
-(function cascata() {
-  const passos = [];
-  let acc = cesta.cesta_comum;
-  passos.push({ nome: 'Cesta comum', ini: 0, fim: acc, valor: brl(acc), cor: 'var(--comum)', total: true });
-  trocas.forEach(t => {
-    const ini = acc; acc = Math.round((acc + t.delta) * 100) / 100;
-    passos.push({ nome: TROCA[t.par], sub: `${brl(t.comum_mes)} vira ${brl(t.vegano_mes)}`, ini, fim: acc, valor: brlSinal(t.delta), cor: 'var(--troca)', t });
-  });
-  passos.push({ nome: 'Cesta vegana', ini: 0, fim: cesta.cesta_vegana, valor: brl(cesta.cesta_vegana), cor: 'var(--vegana)', total: true });
+  $('placar').innerHTML = `
+    <div><div class="rot"><i class="marca" style="background:var(--comum)"></i>Cesta comum, por mês</div><div class="num">${brl(cesta.cesta_comum)}</div></div>
+    <div><div class="rot"><i class="marca" style="background:var(--vegana)"></i>Cesta vegana, por mês</div><div class="num">${brl(cesta.cesta_vegana)}</div></div>
+    <div><div class="rot">Diferença</div><div class="num">${brlSinal(dif)}</div></div>`;
 
-  const topo = Math.ceil(Math.max(...passos.map(p => Math.max(p.ini, p.fim))) / 50) * 50;
-  const X = v => (100 * v / topo).toFixed(2) + '%';
-  const box = $('cascata');
-  box.setAttribute('aria-label', `Cesta comum ${brl(cesta.cesta_comum)}; ` + trocas.map(t => `${TROCA[t.par]} ${brlSinal(t.delta)}`).join('; ') + `; cesta vegana ${brl(cesta.cesta_vegana)}`);
-  passos.forEach((p, i) => {
-    const r = document.createElement('div');
-    r.className = 'r' + (p.total ? ' total' : '');
-    const a = Math.min(p.ini, p.fim), b = Math.max(p.ini, p.fim);
-    const guia = i > 0 && !p.total ? `<i class="guia" style="left:${X(p.ini)}"></i>` : '';
-    r.innerHTML = `<div class="nome">${p.nome}${p.sub ? `<small>${p.sub}</small>` : ''}</div>
-      <div class="trilho">${guia}<i class="barra" style="left:${X(a)};width:max(2px, calc(${X(b)} - ${X(a)}));background:${p.cor}"></i></div>
-      <div class="valor">${p.valor}</div>`;
-    const html = p.t
-      ? `<b>${TROCA[p.t.par]}</b><br>${p.t.comum}: ${brl(p.t.comum_mes)} no mês<br>${p.t.vegano}: ${brl(p.t.vegano_mes)} no mês`
-      : `<b>${p.nome}</b><br>${brl(p.fim)} por mês`;
-    [...r.children].forEach(c => dica(c, html));
-    box.append(r);
-  });
-  const marcas = [];
-  for (let v = 0; v <= topo; v += topo > 300 ? 100 : 50) marcas.push(`<span style="left:${X(v)}">${v}</span>`);
-  $('eixo').innerHTML = `<div></div><div class="esc">${marcas.join('')}</div><div></div>`;
-})();
+  // cascata: da cesta comum à vegana
+  (function cascata() {
+    const passos = [];
+    let acc = cesta.cesta_comum;
+    passos.push({ nome: 'Cesta comum', ini: 0, fim: acc, valor: brl(acc), cor: 'var(--comum)', total: true });
+    trocas.forEach(t => {
+      const ini = acc; acc = Math.round((acc + t.delta) * 100) / 100;
+      passos.push({ nome: TROCA[t.par], sub: `${brl(t.comum_mes)} vira ${brl(t.vegano_mes)}`, ini, fim: acc, valor: brlSinal(t.delta), cor: 'var(--troca)', t });
+    });
+    passos.push({ nome: 'Cesta vegana', ini: 0, fim: cesta.cesta_vegana, valor: brl(cesta.cesta_vegana), cor: 'var(--vegana)', total: true });
 
-// troca por troca
-$('trocas').innerHTML = `<thead><tr><th>Troca</th><th class="n">Comum</th><th class="n">Vegana</th><th class="n oculta-cel">No mês</th></tr></thead><tbody>` +
-  [...pares].sort((a, b) => (b.vegano_mes - b.comum_mes) - (a.vegano_mes - a.comum_mes)).map(p => {
-    const prot = p.comum_preco_100g_proteina != null;
-    const c = prot ? p.comum_preco_100g_proteina : p.comum_preco_unit;
-    const v = prot ? p.vegano_preco_100g_proteina : p.vegano_preco_unit;
-    const unid = prot ? '100 g de proteína' : (p.unidade === 'L' ? 'litro' : 'kg');
-    const d = p.vegano_mes - p.comum_mes;
-    return `<tr><td>${TROCA[p.par]}<small>preço por ${unid}</small></td>
-      <td class="n">${brl(c)}</td><td class="n">${brl(v)}<small class="${v > c ? 'mais' : 'menos'}">${pct(Math.round(1000 * (v - c) / c) / 10)}</small></td>
-      <td class="n oculta-cel">${brlSinal(d)}</td></tr>`;
-  }).join('') + '</tbody>';
+    const topo = Math.ceil(Math.max(...passos.map(p => Math.max(p.ini, p.fim))) / 50) * 50;
+    const X = v => (100 * v / topo).toFixed(2) + '%';
+    const box = $('cascata');
+    box.innerHTML = '';
+    box.setAttribute('aria-label', `Cesta comum ${brl(cesta.cesta_comum)}; ` + trocas.map(t => `${TROCA[t.par]} ${brlSinal(t.delta)}`).join('; ') + `; cesta vegana ${brl(cesta.cesta_vegana)}`);
+    passos.forEach((p, i) => {
+      const r = document.createElement('div');
+      r.className = 'r' + (p.total ? ' total' : '');
+      const a = Math.min(p.ini, p.fim), b = Math.max(p.ini, p.fim);
+      const guia = i > 0 && !p.total ? `<i class="guia" style="left:${X(p.ini)}"></i>` : '';
+      r.innerHTML = `<div class="nome">${p.nome}${p.sub ? `<small>${p.sub}</small>` : ''}</div>
+        <div class="trilho">${guia}<i class="barra" style="left:${X(a)};width:max(2px, calc(${X(b)} - ${X(a)}));background:${p.cor}"></i></div>
+        <div class="valor">${p.valor}</div>`;
+      const html = p.t
+        ? `<b>${TROCA[p.t.par]}</b><br>${p.t.comum}: ${brl(p.t.comum_mes)} no mês<br>${p.t.vegano}: ${brl(p.t.vegano_mes)} no mês`
+        : `<b>${p.nome}</b><br>${brl(p.fim)} por mês`;
+      [...r.children].forEach(c => dica(c, html));
+      box.append(r);
+    });
+    const marcas = [];
+    for (let v = 0; v <= topo; v += topo > 300 ? 100 : 50) marcas.push(`<span style="left:${X(v)}">${v}</span>`);
+    $('eixo').innerHTML = `<div></div><div class="esc">${marcas.join('')}</div><div></div>`;
+  })();
 
-// em cada mercado
-$('mercados').innerHTML = `<thead><tr><th>Onde</th><th class="n">Comum</th><th class="n">Vegana</th><th class="n">Diferença</th></tr></thead><tbody>` +
-  ['cuiaba', 'comper', 'atacadao'].map(m => D.cestas.find(c => c.escopo === m && c.data === ultima)).filter(Boolean).map(c => {
-    const lista = c.pares_lista.split(', ').map(t => TROCA[t].toLowerCase());
+  // troca por troca
+  $('trocas').innerHTML = `<thead><tr><th>Troca</th><th class="n">Comum</th><th class="n">Vegana</th><th class="n oculta-cel">No mês</th></tr></thead><tbody>` +
+    [...pares].sort((a, b) => (b.vegano_mes - b.comum_mes) - (a.vegano_mes - a.comum_mes)).map(p => {
+      const prot = p.comum_preco_100g_proteina != null;
+      const c = prot ? p.comum_preco_100g_proteina : p.comum_preco_unit;
+      const v = prot ? p.vegano_preco_100g_proteina : p.vegano_preco_unit;
+      const unid = prot ? '100 g de proteína' : (p.unidade === 'L' ? 'litro' : 'kg');
+      const d = p.vegano_mes - p.comum_mes;
+      return `<tr><td>${TROCA[p.par]}<small>preço por ${unid}</small></td>
+        <td class="n">${brl(c)}</td><td class="n">${brl(v)}<small class="${v > c ? 'mais' : 'menos'}">${pct(Math.round(1000 * (v - c) / c) / 10)}</small></td>
+        <td class="n oculta-cel">${brlSinal(d)}</td></tr>`;
+    }).join('') + '</tbody>';
+
+  // em cada loja
+  const linhaCesta = (c, nome) => {
+    const lista = (c.pares_lista || '').split(', ').filter(Boolean).map(t => TROCA[t].toLowerCase());
     const falta = 8 - c.itens_base;
-    const nota = `${c.pares} ${c.pares === 1 ? 'troca' : 'trocas'}: ${lista.join(', ')}${falta ? `. ${falta} ${falta === 1 ? 'item' : 'itens'} da base em falta` : ''}`;
-    return `<tr><td>${MERCADO[c.escopo]}<small>${nota}</small></td><td class="n">${brl(c.cesta_comum)}</td><td class="n">${brl(c.cesta_vegana)}</td><td class="n ${c.diferenca_pct > 0 ? 'mais' : 'menos'}">${pct(c.diferenca_pct)}</td></tr>`;
-  }).join('') + '</tbody>';
+    const nota = `${c.pares} ${c.pares === 1 ? 'troca' : 'trocas'}${lista.length ? ': ' + lista.join(', ') : ''}${falta ? `. ${falta} ${falta === 1 ? 'item' : 'itens'} da base em falta` : ''}`;
+    return `<tr><td>${nome}<small>${nota}</small></td><td class="n">${brl(c.cesta_comum)}</td><td class="n">${brl(c.cesta_vegana)}</td><td class="n ${c.diferenca_pct > 0 ? 'mais' : 'menos'}">${pct(c.diferenca_pct)}</td></tr>`;
+  };
+  const cabecalho = primeira => `<thead><tr><th>${primeira}</th><th class="n">Comum</th><th class="n">Vegana</th><th class="n">Diferença</th></tr></thead>`;
+  $('mercados').innerHTML = cabecalho('Onde') + '<tbody>' +
+    linhaCesta(cesta, `Melhor preço de ${nomeCidade}`) +
+    lojasCidade.map(m => D.cestas.find(c => c.escopo === m && c.data === ultima)).filter(Boolean).map(c => linhaCesta(c, LOJA[c.escopo].nome)).join('') +
+    '</tbody>';
 
-// semana a semana
-(function evolucao() {
-  const s = D.evolucao, box = $('grafico');
-  const W = Math.max(320, Math.min(box.clientWidth || 712, 760)), H = 220, m = { t: 12, r: 110, b: 30, l: 52 };
-  const xs = s.map(d => new Date(d.data + 'T12:00:00').getTime());
-  const vals = s.flatMap(d => [d.cesta_comum, d.cesta_vegana]);
-  const passo = 50;
-  const lo = Math.floor(Math.min(...vals) * 0.8 / passo) * passo, hi = Math.ceil(Math.max(...vals) * 1.1 / passo) * passo;
-  const x0 = Math.min(...xs), x1 = Math.max(...xs, x0 + 7 * 864e5 * 8);
-  const X = t => m.l + (t - x0) / (x1 - x0) * (W - m.l - m.r);
-  const Y = v => H - m.b - (v - lo) / (hi - lo) * (H - m.t - m.b);
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', '100%'); svg.setAttribute('role', 'img');
-  svg.setAttribute('aria-label', 'Total das duas cestas em cada coleta');
-  let h = '';
-  for (let v = lo; v <= hi; v += passo) h += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v === lo ? 'var(--tinta)' : 'var(--linha-fraca)'}"/><text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="12" fill="var(--tinta-3)">R$ ${v}</text>`;
-  s.forEach((d, i) => { if (i === 0 || i === s.length - 1) h += `<text x="${X(xs[i])}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--tinta-3)">${dataCurta(d.data)}</text>`; });
-  [['comum', 'cesta_comum', 'Comum'], ['vegana', 'cesta_vegana', 'Vegana']].forEach(([cls, k, nome]) => {
-    if (s.length > 1) h += `<polyline points="${s.map((d, i) => `${X(xs[i])},${Y(d[k])}`).join(' ')}" fill="none" stroke="var(--${cls})" stroke-width="2" stroke-linejoin="round"/>`;
-    s.forEach((d, i) => h += `<circle cx="${X(xs[i])}" cy="${Y(d[k])}" r="4.5" fill="var(--${cls})" stroke="var(--papel)" stroke-width="2"/>`);
-    const fim = s[s.length - 1];
-    h += `<text x="${X(xs[xs.length - 1]) + 12}" y="${Y(fim[k]) + 4}" font-size="13" fill="var(--tinta)">${nome} <tspan fill="var(--tinta-2)">${brl(fim[k])}</tspan></text>`;
-  });
-  svg.innerHTML = h;
-  s.forEach((d, i) => {
-    const w = Math.max(24, (W - m.l - m.r) / Math.max(s.length, 8));
-    const r = document.createElementNS(ns, 'rect');
-    Object.entries({ x: X(xs[i]) - w / 2, y: m.t, width: w, height: H - m.t - m.b, fill: 'transparent' }).forEach(([a, v]) => r.setAttribute(a, v));
-    dica(r, `<b>${dataBR(d.data)}</b><br>Comum ${brl(d.cesta_comum)}<br>Vegana ${brl(d.cesta_vegana)} (${pct(d.diferenca_pct)})`);
-    svg.append(r);
-  });
-  box.append(svg);
-  if (s.length === 1) $('evo-explica').textContent = `Total das duas cestas com o melhor preço de Cuiabá. A série começou em ${dataBR(s[0].data)} e ganha um ponto toda segunda-feira.`;
-})();
+  // entre as cidades
+  const porCidade = cidades.map(c => D.cestas.find(x => x.escopo === c && x.data === ultimaDe(c)));
+  $('cidades-tabela').innerHTML = cabecalho('Cidade') + '<tbody>' + porCidade.map(c => linhaCesta(c, CIDADE[c.escopo])).join('') + '</tbody>';
+  const listas = porCidade.map(c => c.pares_lista);
+  $('entre-explica').textContent = 'A mesma cesta, com o melhor preço de cada cidade na coleta mais recente.' +
+    (new Set(listas).size > 1 ? ' As trocas que entram não são as mesmas nas duas cidades, porque depende do que estava à venda. Vale olhar a troca a troca antes de comparar os totais.' : '');
 
-// o que não dá para comprar
-$('faltas').innerHTML = D.veganos_industrializados.map(f => {
-  const n = f.semanas_comper + f.semanas_atacadao;
-  return `<li class="${n ? 'achou' : ''}"><span>${f.produto_buscado}</span><span>${n ? `achado em ${n} ${n === 1 ? 'coleta' : 'coletas'}` : `0 de ${f.coletas} ${f.coletas === 1 ? 'coleta' : 'coletas'}`}</span></li>`;
-}).join('');
+  // semana a semana
+  (function evolucao() {
+    const s = D.evolucao.filter(e => e.cidade === cidade), box = $('grafico');
+    box.innerHTML = '';
+    const W = Math.max(320, Math.min(box.clientWidth || 712, 760)), H = 220, m = { t: 12, r: 110, b: 30, l: 52 };
+    const xs = s.map(d => new Date(d.data + 'T12:00:00').getTime());
+    const vals = s.flatMap(d => [d.cesta_comum, d.cesta_vegana]);
+    const passo = 50;
+    const lo = Math.floor(Math.min(...vals) * 0.8 / passo) * passo, hi = Math.ceil(Math.max(...vals) * 1.1 / passo) * passo;
+    const x0 = Math.min(...xs), x1 = Math.max(...xs, x0 + 7 * 864e5 * 8);
+    const X = t => m.l + (t - x0) / (x1 - x0) * (W - m.l - m.r);
+    const Y = v => H - m.b - (v - lo) / (hi - lo) * (H - m.t - m.b);
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', '100%'); svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', `Total das duas cestas em ${nomeCidade} em cada coleta`);
+    let h = '';
+    for (let v = lo; v <= hi; v += passo) h += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v === lo ? 'var(--tinta)' : 'var(--linha-fraca)'}"/><text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="12" fill="var(--tinta-3)">R$ ${v}</text>`;
+    s.forEach((d, i) => { if (i === 0 || i === s.length - 1) h += `<text x="${X(xs[i])}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--tinta-3)">${dataCurta(d.data)}</text>`; });
+    [['comum', 'cesta_comum', 'Comum'], ['vegana', 'cesta_vegana', 'Vegana']].forEach(([cls, k, nome]) => {
+      if (s.length > 1) h += `<polyline points="${s.map((d, i) => `${X(xs[i])},${Y(d[k])}`).join(' ')}" fill="none" stroke="var(--${cls})" stroke-width="2" stroke-linejoin="round"/>`;
+      s.forEach((d, i) => h += `<circle cx="${X(xs[i])}" cy="${Y(d[k])}" r="4.5" fill="var(--${cls})" stroke="var(--papel)" stroke-width="2"/>`);
+      const fim = s[s.length - 1];
+      h += `<text x="${X(xs[xs.length - 1]) + 12}" y="${Y(fim[k]) + 4}" font-size="13" fill="var(--tinta)">${nome} <tspan fill="var(--tinta-2)">${brl(fim[k])}</tspan></text>`;
+    });
+    svg.innerHTML = h;
+    s.forEach((d, i) => {
+      const w = Math.max(24, (W - m.l - m.r) / Math.max(s.length, 8));
+      const r = document.createElementNS(ns, 'rect');
+      Object.entries({ x: X(xs[i]) - w / 2, y: m.t, width: w, height: H - m.t - m.b, fill: 'transparent' }).forEach(([a, v]) => r.setAttribute(a, v));
+      dica(r, `<b>${dataBR(d.data)}</b><br>Comum ${brl(d.cesta_comum)}<br>Vegana ${brl(d.cesta_vegana)} (${pct(d.diferenca_pct)})`);
+      svg.append(r);
+    });
+    box.append(svg);
+    $('evo-explica').textContent = s.length === 1
+      ? `Total das duas cestas com o melhor preço de ${nomeCidade}. A série começou em ${dataBR(s[0].data)} e ganha um ponto toda segunda-feira.`
+      : `Total das duas cestas com o melhor preço de ${nomeCidade} em cada coleta.`;
+  })();
 
-// tabela completa
-const CESTA = { base: 'Base', comum: 'Comum', vegana: 'Vegana' };
-const cel = (v, prod, u) => v != null ? `${brl(v)}/${u}<small>${prod}</small>` : '<span class="apagado">indisponível</span>';
-$('tabela').innerHTML = `<thead><tr><th>Item</th><th>Cesta</th><th class="n">Comper</th><th class="n">Atacadão</th></tr></thead><tbody>` +
-  D.itens.map(i => `<tr><td>${i.nome}</td><td class="apagado">${CESTA[i.cesta]}</td><td class="n">${cel(i.comper, i.comper_produto, i.unidade)}</td><td class="n">${cel(i.atacadao, i.atacadao_produto, i.unidade)}</td></tr>`).join('') + '</tbody>';
+  // o que não dá para comprar
+  $('faltas').innerHTML = D.veganos_industrializados.filter(f => f.cidade === cidade).map(f => {
+    const n = f.coletas_com;
+    return `<li class="${n ? 'achou' : ''}"><span>${f.produto_buscado}</span><span>${n ? `achado em ${n} ${n === 1 ? 'coleta' : 'coletas'}` : `0 de ${f.coletas} ${f.coletas === 1 ? 'coleta' : 'coletas'}`}</span></li>`;
+  }).join('');
+
+  // tabela completa: uma coluna por loja da cidade
+  const CESTA = { base: 'Base', comum: 'Comum', vegana: 'Vegana' };
+  const itens = D.itens.filter(i => i.cidade === cidade);
+  const linhas = [...new Map(itens.map(i => [i.item, i])).values()];
+  const cel = (i, m) => {
+    const x = itens.find(y => y.item === i.item && y.mercado === m);
+    return x && x.preco_unit != null ? `${brl(x.preco_unit)}/${i.unidade}<small>${x.produto}</small>` : '<span class="apagado">indisponível</span>';
+  };
+  $('tabela').innerHTML = `<thead><tr><th>Item</th><th>Cesta</th>${lojasCidade.map(m => `<th class="n">${LOJA[m].nome}</th>`).join('')}</tr></thead><tbody>` +
+    linhas.map(i => `<tr><td>${i.nome}</td><td class="apagado">${CESTA[i.cesta]}</td>${lojasCidade.map(m => `<td class="n">${cel(i, m)}</td>`).join('')}</tr>`).join('') + '</tbody>';
+
+  $('fontes').textContent = `Preços das lojas online de ${nomeCidade}: ${lojasCidade.map(m => LOJA[m].nome).join('; ')}.`;
+}
+
+function rota() {
+  const c = location.hash.slice(1);
+  desenhar(cidades.includes(c) ? c : cidades[0]);
+}
+addEventListener('hashchange', () => { rota(); scrollTo(0, 0); });
+rota();
 </script>
 </body>
 </html>

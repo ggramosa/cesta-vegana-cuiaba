@@ -38,16 +38,26 @@ def ler_itens(caminho: Path = CONFIG / "itens.csv") -> pd.DataFrame:
     return df
 
 
+def ler_mercados(caminho: Path = CONFIG / "mercados.csv") -> pd.DataFrame:
+    df = pd.read_csv(caminho, dtype=str)
+    assert df["mercado"].is_unique, "loja repetida em mercados.csv"
+    assert set(df["rede"]) <= {"comper", "atacadao"}, "rede desconhecida"
+    # o escopo de uma cidade usa o nome dela; não pode ser igual ao de uma loja
+    assert not set(df["cidade"]) & set(df["mercado"]), "cidade com o mesmo nome de uma loja"
+    return df
+
+
 def ler_produtos(itens: pd.DataFrame, caminho: Path = CONFIG / "produtos.csv") -> pd.DataFrame:
     df = pd.read_csv(caminho, dtype={"produto_id": str})
-    assert not df.duplicated(["mercado", "produto_id"]).any(), "produto repetido"
+    assert not df.duplicated(["rede", "produto_id"]).any(), "produto repetido"
     assert df["item"].isin(itens["item"]).all(), "produto de um item que não existe"
     assert (df["quantidade"] > 0).all()
     return df
 
 
-def ler_precos(itens: pd.DataFrame, caminho: Path = RAW / "precos.csv") -> pd.DataFrame:
+def ler_precos(itens: pd.DataFrame, mercados: pd.DataFrame, caminho: Path = RAW / "precos.csv") -> pd.DataFrame:
     df = pd.read_csv(caminho, dtype={"produto_id": str})
+    assert df["mercado"].isin(mercados["mercado"]).all(), "preço de uma loja que não está em mercados.csv"
     df["data"] = pd.to_datetime(df["data"], format="%Y-%m-%d").dt.strftime("%Y-%m-%d")
     assert not df.duplicated(["data", "mercado", "produto_id"]).any(), "produto coletado duas vezes no mesmo dia"
     assert df["item"].isin(itens["item"]).all()
@@ -74,10 +84,12 @@ def conectar(caminho: Path | str = DB) -> sqlite3.Connection:
 def carregar(con: sqlite3.Connection) -> None:
     con.executescript((SQL / "schema.sql").read_text(encoding="utf-8"))
     itens = ler_itens()
+    mercados = ler_mercados()
     tabelas = {
+        "mercados": mercados,
         "itens": itens,
         "produtos": ler_produtos(itens),
-        "precos": ler_precos(itens),
+        "precos": ler_precos(itens, mercados),
         "veganos_industrializados": ler_monitor(),
     }
     for nome, df in tabelas.items():
@@ -111,6 +123,7 @@ def gravar_painel(saidas: dict[str, pd.DataFrame], destino: Path = DADOS_JS) -> 
     painel = {
         "atualizado_em": datas.max() if len(datas) else None,
         "coletas": int(datas.nunique()),
+        "mercados": json.loads(ler_mercados()[["mercado", "rede", "cidade", "loja"]].to_json(orient="records", force_ascii=False)),
         **{nome: json.loads(df.to_json(orient="records", force_ascii=False))
            for nome, df in saidas.items() if nome != "precos_por_escopo"},
     }
@@ -129,9 +142,9 @@ def main() -> None:
     saidas = exportar(con)
     gravar_painel(saidas)
     con.close()
-    ultima = saidas["cestas"].query("escopo == 'cuiaba'").tail(1)
-    for _, l in ultima.iterrows():
-        print(f"{l.data}: cesta comum R$ {l.cesta_comum:.2f}, vegana R$ {l.cesta_vegana:.2f} ({l.diferenca_pct:+.1f}%)")
+    ultimas = saidas["evolucao"].groupby("cidade").tail(1)
+    for _, l in ultimas.iterrows():
+        print(f"{l.cidade} {l.data}: cesta comum R$ {l.cesta_comum:.2f}, vegana R$ {l.cesta_vegana:.2f} ({l.diferenca_pct:+.1f}%)")
 
 
 if __name__ == "__main__":

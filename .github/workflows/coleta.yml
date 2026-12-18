@@ -1,7 +1,7 @@
 name: coleta semanal
 on:
   schedule:
-    - cron: "0 12 * * 1"   # toda segunda, 8h em Cuiabá
+    - cron: "0 12 * * 1"   # toda segunda, 8h em Cuiabá e 9h em Brasília
   workflow_dispatch:
     inputs:
       teste:

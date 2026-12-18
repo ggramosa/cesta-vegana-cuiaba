@@ -37,7 +37,7 @@ def test_validacao_recusa_quantidade_errada(tmp_path):
     caminho = tmp_path / "precos.csv"
     precos.to_csv(caminho, index=False)
     with pytest.raises(AssertionError):
-        pl.ler_precos(pl.ler_itens(), caminho)
+        pl.ler_precos(pl.ler_itens(), pl.ler_mercados(), caminho)
 
 
 def test_vegano_entra_com_a_mesma_proteina(saidas):
@@ -52,14 +52,14 @@ def test_vegano_entra_com_a_mesma_proteina(saidas):
 
 def test_mais_barato_usa_preco_por_kg(saidas):
     # no Atacadão, o macarrão de R$ 2,15 (500 g) tem que ganhar: R$ 4,30 o quilo
-    itens = saidas["itens"].set_index("item")
-    assert itens.loc["macarrao", "atacadao"] == pytest.approx(4.30)
+    itens = saidas["itens"].query("mercado == 'atacadao_cuiaba'").set_index("item")
+    assert itens.loc["macarrao", "preco_unit"] == pytest.approx(4.30)
 
 
 def test_produto_esgotado_nao_entra(saidas):
     # o feijão do Comper estava esgotado na primeira coleta
-    itens = saidas["itens"].set_index("item")
-    assert pd.isna(itens.loc["feijao", "comper"])
+    itens = saidas["itens"].query("mercado == 'comper_cuiaba'").set_index("item")
+    assert pd.isna(itens.loc["feijao", "preco_unit"])
 
 
 def test_par_incompleto_fica_fora_das_duas_cestas(saidas):
@@ -93,3 +93,16 @@ def test_trocas_explicam_a_diferenca_entre_as_cestas(saidas):
     usados = pares[pares.par.isin(linha.pares_lista.split(", "))]
     diferenca = (usados.vegano_mes - usados.comum_mes).sum()
     assert linha.cesta_vegana - linha.cesta_comum == pytest.approx(diferenca, abs=0.05)
+
+
+def test_melhor_preco_da_cidade_so_usa_lojas_da_cidade(saidas):
+    escopo = saidas["precos_por_escopo"]
+    cidade = escopo.query("tipo == 'cidade'")
+    lojas = pl.ler_mercados().set_index("mercado")["cidade"]
+    assert (cidade["onde"].map(lojas) == cidade["cidade"]).all()
+
+
+def test_cada_cidade_tem_sua_serie(saidas):
+    evolucao = saidas["evolucao"]
+    assert not evolucao.duplicated(["cidade", "data"]).any()
+    assert set(evolucao["cidade"]) <= set(pl.ler_mercados()["cidade"])
