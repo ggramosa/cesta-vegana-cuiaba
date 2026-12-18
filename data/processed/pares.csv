@@ -1,0 +1,11 @@
+data,escopo,par,comum,vegano,unidade,comum_preco_unit,vegano_preco_unit,diferenca_pct,comum_preco_100g_proteina,vegano_preco_100g_proteina
+2026-12-18,atacadao,leite,Leite integral,Bebida vegetal,L,5.69,16.67,193.0,,
+2026-12-18,atacadao,proteina_2,Peito de frango,Grão-de-bico,kg,15.9,18.72,17.7,7.4,8.83
+2026-12-18,comper,leite,Leite integral,Bebida vegetal,L,6.49,24.9,283.7,,
+2026-12-18,comper,maionese,Maionese,Maionese vegana,kg,56.69,62.66,10.5,,
+2026-12-18,comper,proteina_1,Carne moída bovina,Lentilha,kg,40.98,35.72,-12.8,20.49,15.4
+2026-12-18,comper,proteina_2,Peito de frango,Grão-de-bico,kg,24.99,31.22,24.9,11.62,14.73
+2026-12-18,cuiaba,leite,Leite integral,Bebida vegetal,L,5.69,16.67,193.0,,
+2026-12-18,cuiaba,maionese,Maionese,Maionese vegana,kg,37.96,62.66,65.1,,
+2026-12-18,cuiaba,proteina_1,Carne moída bovina,Lentilha,kg,40.98,24.95,-39.1,20.49,10.75
+2026-12-18,cuiaba,proteina_2,Peito de frango,Grão-de-bico,kg,15.9,18.72,17.7,7.4,8.83

@@ -1,0 +1,19 @@
+item,nome,cesta,par,unidade,comper,comper_produto,atacadao,atacadao_produto
+acucar,Açúcar refinado,base,,kg,5.69,Açúcar Refinado Da Barra 1Kg,5.39,Açúcar Da Barra Refinado 1kg
+arroz,Arroz branco,base,,kg,5.9,Arroz Branco Tipo 1 Camil 5kg,5.38,Arroz Branco Camil Tipo 1 5kg
+banana,Banana,base,,kg,13.9,Banana Prata In Natura Kg,3.83,Banana Nanica 18kg
+cafe,Café,base,,kg,41.8,Café Caboclo Extra Forte Vácuo 500g,45.8,Café Pilão Vácuo 500g
+feijao,Feijão carioca,base,,kg,,,5.99,Feijão Carioca Bulnez Tipo 1 1kg
+macarrao,Macarrão de sêmola,base,,kg,10.38,Macarrão Galo Massa de Sêmola Espaguete 8 500g,4.3,Macarrão de Sêmola Safra Espaguete 500g
+oleo,Óleo de soja,base,,L,8.61,Óleo de Soja Concórdia 900ml,7.32,Óleo de Soja Liza 900ml
+tomate,Tomate,base,,kg,22.9,Tomate Salada Kg,15.24,Tomate Salada 17Kg
+leite,Leite integral,comum,leite,L,6.49,Leite Italac Uht Integral 1 Litro,5.69,Leite Longa Vida Piracanjuba Com tampa Integral 1L
+maionese,Maionese,comum,maionese,kg,56.69,Maionese Hellmann's Squeeze 335g,37.96,Maionese Hellmann’s 250g
+carne_moida,Carne moída bovina,comum,proteina_1,kg,40.98,Carne Moída de Dianteiro Bovino,,
+frango,Peito de frango,comum,proteina_2,kg,24.99,Filé de Peito de Frango Sadia sem Osso e sem Pele 1kg,15.9,Filé de Peito de Frango Lar Congelado 1kg
+ovos,Ovos,comum,proteina_3,kg,,,12.15,Ovo Branco Grande Polpa 12 un
+bebida_vegetal,Bebida vegetal,vegana,leite,L,24.9,Bebida Vegetal A Tal da Castanha Base de Castanha de Caju e Coco 1 Litro,16.67,Bebida de Amêndoa Cajueiro Nuts 1L
+maionese_vegana,Maionese vegana,vegana,maionese,kg,62.66,Maionese Hellmann's Vegana 335g,,
+lentilha,Lentilha,vegana,proteina_1,kg,35.72,Lentilha Yoki Tipo 2 400g,24.95,Lentilha Mika 400g
+grao_de_bico,Grão-de-bico,vegana,proteina_2,kg,31.22,Grão de Bico Yoki 400g,18.72,Grão de Bico Pinduca 400g
+pts,Proteína de soja texturizada,vegana,proteina_3,kg,,,,

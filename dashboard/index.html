@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cesta vegana × cesta comum em Cuiabá</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f6f6f4;
+    --surface-1: #ffffff;
+    --border: #e4e4e0;
+    --grid: #ededea;
+    --text-primary: #18181b;
+    --text-secondary: #5f5f66;
+    --text-tertiary: #8a8a91;
+    --comum: #c2541c;
+    --vegana: #0f8a5f;
+    --accent: #18181b;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text-primary);
+    font: 14px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-feature-settings: "tnum" 1, "cv11" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 40px 24px 64px; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 28px; }
+  .eyebrow { font-size: 12px; font-weight: 500; color: var(--text-secondary); letter-spacing: .02em; margin: 0 0 6px; }
+  h1 { font-size: 28px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; margin: 0; }
+  .meta { font-size: 12px; color: var(--text-secondary); text-align: right; }
+  .meta b { color: var(--text-primary); font-weight: 600; }
+
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
+  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+  .kpi .label { font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; }
+  .kpi .value { font-size: 28px; font-weight: 600; letter-spacing: -.02em; margin-top: 6px; }
+  .kpi .sub { font-size: 12px; color: var(--text-tertiary); margin-top: 2px; }
+  .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex: none; }
+
+  .grid2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; margin-bottom: 12px; }
+  h2 { font-size: 15px; font-weight: 600; margin: 0 0 2px; letter-spacing: -.01em; }
+  .desc { font-size: 12px; color: var(--text-secondary); margin: 0 0 18px; }
+  .legend { display: flex; gap: 16px; font-size: 12px; color: var(--text-secondary); margin: -8px 0 14px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+  /* troca a troca */
+  .pair { display: grid; grid-template-columns: 150px 1fr 64px; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--grid); }
+  .pair:first-of-type { border-top: 0; padding-top: 0; }
+  .pair .names { font-size: 13px; line-height: 1.35; }
+  .pair .names small { display: block; color: var(--text-tertiary); font-size: 11px; }
+  .bars { display: grid; gap: 4px; }
+  .bar { display: grid; grid-template-columns: 1fr 82px; align-items: center; gap: 8px; font-size: 12px; color: var(--text-secondary); }
+  .bar .track { height: 10px; position: relative; }
+  .bar .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+  .delta { font-size: 13px; font-weight: 600; text-align: right; }
+  .delta.mais { color: var(--comum); }
+  .delta.menos { color: var(--vegana); }
+
+  /* mercados */
+  .mercado { padding: 10px 0; border-top: 1px solid var(--grid); }
+  .mercado:first-of-type { border-top: 0; padding-top: 0; }
+  .mercado .top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+  .mercado .top small { color: var(--text-tertiary); font-size: 11px; }
+
+  /* faltas */
+  .faltas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .falta { border: 1px solid var(--border); border-radius: 8px; padding: 12px; font-size: 13px; }
+  .falta .st { font-size: 11px; color: var(--text-tertiary); margin-top: 2px; }
+  .falta.achou .st { color: var(--vegana); font-weight: 500; }
+
+  svg text { font-family: inherit; }
+  .axis text { fill: var(--text-tertiary); font-size: 11px; }
+  .axis line, .axis path { stroke: var(--grid); }
+  .tip { position: fixed; pointer-events: none; background: var(--text-primary); color: #fff; font-size: 12px; padding: 8px 10px; border-radius: 6px; opacity: 0; transition: opacity .1s; white-space: nowrap; z-index: 9; }
+  .tip b { font-weight: 600; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; font-weight: 500; color: var(--text-secondary); font-size: 12px; padding: 8px 8px 8px 0; border-bottom: 1px solid var(--border); }
+  td { padding: 8px 8px 8px 0; border-bottom: 1px solid var(--grid); vertical-align: top; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  td small { color: var(--text-tertiary); display: block; font-size: 11px; }
+  .tag { font-size: 11px; color: var(--text-secondary); border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; }
+  details summary { cursor: pointer; font-size: 13px; font-weight: 500; }
+  .nota { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+  .nota p { margin: 0 0 8px; }
+  footer { font-size: 12px; color: var(--text-tertiary); margin-top: 24px; }
+  footer a { color: inherit; }
+
+  @media (max-width: 860px) {
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .grid2 { grid-template-columns: 1fr; }
+    .faltas { grid-template-columns: repeat(2, 1fr); }
+    .meta { text-align: left; }
+  }
+  @media (max-width: 520px) {
+    .pair { grid-template-columns: 1fr 56px; }
+    .pair .names { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <p class="eyebrow">Cuiabá · preços coletados toda semana</p>
+      <h1>Ser vegano é mais caro?</h1>
+    </div>
+    <div class="meta" id="meta"></div>
+  </header>
+
+  <section class="kpis" id="kpis"></section>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>Troca a troca</h2>
+      <p class="desc">Preço por kg ou litro do produto mais barato à venda nos dois mercados.</p>
+      <div class="legend">
+        <span><i class="swatch" style="background:var(--comum)"></i>Cesta comum</span>
+        <span><i class="swatch" style="background:var(--vegana)"></i>Cesta vegana</span>
+      </div>
+      <div id="pares"></div>
+    </section>
+    <section class="card">
+      <h2>Por mercado</h2>
+      <p class="desc">Cesta do mês em cada loja, só com as trocas que a loja tinha.</p>
+      <div id="mercados"></div>
+    </section>
+  </div>
+
+  <section class="card" style="margin-bottom:12px">
+    <h2>Semana a semana</h2>
+    <p class="desc" id="evo-desc">Total da cesta do mês com o melhor preço de Cuiabá.</p>
+    <div id="evolucao"></div>
+  </section>
+
+  <section class="card" style="margin-bottom:12px">
+    <h2>O que não dá para comprar</h2>
+    <p class="desc">Veganos industrializados que procuro toda semana nas duas lojas online. Por isso não entram na cesta.</p>
+    <div class="faltas" id="faltas"></div>
+  </section>
+
+  <section class="card" style="margin-bottom:12px">
+    <details>
+      <summary>Todos os preços da última coleta</summary>
+      <div style="overflow-x:auto;margin-top:12px"><table id="tabela"></table></div>
+    </details>
+  </section>
+
+  <section class="card nota">
+    <h2 style="margin-bottom:10px">Como a conta é feita</h2>
+    <p>A cesta é a compra de um mês para uma pessoa. As duas cestas têm a mesma base (arroz, feijão, macarrão de sêmola, óleo, açúcar, café, banana e tomate). O que muda são as trocas: carne moída por lentilha, frango por grão-de-bico, ovos por proteína de soja, leite por bebida vegetal e maionese por maionese vegana.</p>
+    <p>Nas trocas de proteína, o vegano entra na quantidade que dá a mesma proteína (valores da Tabela TACO, da Unicamp). 1,5 kg de carne moída, por exemplo, vira 1,29 kg de lentilha.</p>
+    <p>Uma troca só entra quando os dois lados estão à venda naquela semana, para as duas cestas serem comparadas com as mesmas trocas. Uso sempre o produto mais barato por kg ou litro entre os que acompanho.</p>
+  </section>
+
+  <footer>Dados: Comper (loja Jardim Itália) e Atacadão (loja Tijucal), lojas online. Código em <a href="https://github.com/ggramosa/cesta-vegana-cuiaba">github.com/ggramosa/cesta-vegana-cuiaba</a>.</footer>
+</div>
+<div class="tip" id="tip"></div>
+
+<script src="dados.js"></script>
+<script>
+const D = window.PAINEL;
+const brl = v => v == null ? '–' : v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const pct = v => (v > 0 ? '+' : '') + v.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%';
+const dataBR = s => new Date(s + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'short', year: 'numeric' }).replace(' de ', ' ').replace('.', '');
+const el = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); Object.assign(e, attrs); if (html) e.innerHTML = html; return e; };
+const ultima = D.atualizado_em;
+const NOMES_MERCADO = { cuiaba: 'Melhor preço de Cuiabá', comper: 'Comper · Jardim Itália', atacadao: 'Atacadão · Tijucal' };
+const TROCAS = { proteina_1: 'carne × lentilha', proteina_2: 'frango × grão-de-bico', proteina_3: 'ovos × soja', leite: 'leite × bebida vegetal', maionese: 'maionese' };
+
+// tooltip
+const tip = document.getElementById('tip');
+function mostrar(ev, html) { tip.innerHTML = html; tip.style.opacity = 1; mover(ev); }
+function mover(ev) { tip.style.left = Math.min(ev.clientX + 14, innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = (ev.clientY + 14) + 'px'; }
+function esconder() { tip.style.opacity = 0; }
+function comTooltip(node, html) { node.addEventListener('mouseenter', e => mostrar(e, html)); node.addEventListener('mousemove', mover); node.addEventListener('mouseleave', esconder); }
+
+// cabeçalho
+document.getElementById('meta').innerHTML = `Última coleta <b>${dataBR(ultima)}</b><br>${D.coletas} ${D.coletas === 1 ? 'semana coletada' : 'semanas coletadas'}`;
+
+// indicadores
+const cesta = D.cestas.filter(c => c.escopo === 'cuiaba' && c.data === ultima)[0];
+const faltam = D.veganos_industrializados;
+const achados = faltam.filter(f => f.semanas_comper + f.semanas_atacadao > 0).length;
+const kpis = [
+  { label: 'Cesta comum', cor: 'var(--comum)', value: brl(cesta.cesta_comum), sub: 'por mês, melhor preço de Cuiabá' },
+  { label: 'Cesta vegana', cor: 'var(--vegana)', value: brl(cesta.cesta_vegana), sub: 'mesma base, com as trocas veganas' },
+  { label: 'Diferença', value: pct(cesta.diferenca_pct), sub: cesta.diferenca_pct > 0 ? `a vegana sai ${brl(cesta.cesta_vegana - cesta.cesta_comum)} mais cara` : `a vegana sai ${brl(cesta.cesta_comum - cesta.cesta_vegana)} mais barata` },
+  { label: 'Veganos industrializados', value: `${achados} de ${faltam.length}`, sub: 'à venda em alguma semana' },
+];
+document.getElementById('kpis').append(...kpis.map(k => el('div', { className: 'card kpi' },
+  `<div class="label">${k.cor ? `<i class="swatch" style="background:${k.cor}"></i>` : ''}${k.label}</div><div class="value">${k.value}</div><div class="sub">${k.sub}</div>`)));
+
+// troca a troca
+const pares = D.pares.filter(p => p.escopo === 'cuiaba' && p.data === ultima);
+const maxUnit = Math.max(...pares.flatMap(p => [p.comum_preco_unit, p.vegano_preco_unit]));
+const boxPares = document.getElementById('pares');
+pares.sort((a, b) => a.diferenca_pct - b.diferenca_pct).forEach(p => {
+  const row = el('div', { className: 'pair' });
+  const unid = p.unidade === 'L' ? 'litro' : 'kg';
+  row.append(el('div', { className: 'names' }, `${p.comum} <span style="color:var(--text-tertiary)">×</span> ${p.vegano}<small>${p.comum_preco_100g_proteina ? `100 g de proteína: ${brl(p.comum_preco_100g_proteina)} × ${brl(p.vegano_preco_100g_proteina)}` : `preço por ${unid}`}</small>`));
+  const bars = el('div', { className: 'bars' });
+  [['comum', p.comum, p.comum_preco_unit], ['vegana', p.vegano, p.vegano_preco_unit]].forEach(([cls, nome, v]) => {
+    const b = el('div', { className: 'bar' }, `<div class="track"><div class="fill" style="width:${(100 * v / maxUnit).toFixed(1)}%;background:var(--${cls})"></div></div><span>${brl(v)}/${p.unidade}</span>`);
+    comTooltip(b, `<b>${nome}</b><br>${brl(v)} por ${unid}`);
+    bars.append(b);
+  });
+  row.append(bars);
+  row.append(el('div', { className: 'delta ' + (p.diferenca_pct > 0 ? 'mais' : 'menos') }, pct(p.diferenca_pct)));
+  boxPares.append(row);
+});
+
+// por mercado
+const mercados = D.cestas.filter(c => c.data === ultima);
+const maxCesta = Math.max(...mercados.flatMap(c => [c.cesta_comum, c.cesta_vegana]));
+const boxM = document.getElementById('mercados');
+['cuiaba', 'comper', 'atacadao'].forEach(m => {
+  const c = mercados.find(x => x.escopo === m); if (!c) return;
+  const trocas = c.pares_lista ? c.pares_lista.split(', ').map(t => TROCAS[t]).join(', ') : 'nenhuma';
+  const box = el('div', { className: 'mercado' }, `<div class="top"><span>${NOMES_MERCADO[m]}</span><span class="delta ${c.diferenca_pct > 0 ? 'mais' : 'menos'}">${pct(c.diferenca_pct)}</span></div>`);
+  const bars = el('div', { className: 'bars' });
+  [['comum', c.cesta_comum], ['vegana', c.cesta_vegana]].forEach(([cls, v]) => {
+    const b = el('div', { className: 'bar' }, `<div class="track"><div class="fill" style="width:${(100 * v / maxCesta).toFixed(1)}%;background:var(--${cls})"></div></div><span>${brl(v)}</span>`);
+    comTooltip(b, `<b>Cesta ${cls}</b> · ${NOMES_MERCADO[m]}<br>${brl(v)}`);
+    bars.append(b);
+  });
+  box.append(bars, el('div', { className: 'top' }, `<small>${c.pares} ${c.pares === 1 ? 'troca' : 'trocas'}: ${trocas}${c.itens_base < 8 ? ` · ${8 - c.itens_base} item da base em falta` : ''}</small>`));
+  boxM.append(box);
+});
+
+// semana a semana
+(function evolucao() {
+  const s = D.evolucao, box = document.getElementById('evolucao');
+  const W = Math.min(box.clientWidth || 1000, 1030), H = 240, m = { t: 16, r: 120, b: 28, l: 56 };
+  const xs = s.map(d => new Date(d.data + 'T12:00:00').getTime());
+  const vals = s.flatMap(d => [d.cesta_comum, d.cesta_vegana]);
+  const lo = Math.floor(Math.min(...vals) * 0.85 / 50) * 50, hi = Math.ceil(Math.max(...vals) * 1.1 / 50) * 50;
+  const x0 = Math.min(...xs), x1 = Math.max(...xs, x0 + 7 * 864e5 * 8);
+  const X = t => m.l + (t - x0) / (x1 - x0) * (W - m.l - m.r);
+  const Y = v => H - m.b - (v - lo) / (hi - lo) * (H - m.t - m.b);
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', '100%'); svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', 'Total das duas cestas por semana');
+  let html = '<g class="axis">';
+  const passo = (hi - lo) > 300 ? 100 : 50;
+  for (let v = lo; v <= hi; v += passo) html += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${brl(v).replace(',00', '')}</text>`;
+  html += `<text x="${X(x0)}" y="${H - 8}">${dataBR(s[0].data)}</text></g>`;
+  [['comum', 'cesta_comum', 'Cesta comum'], ['vegana', 'cesta_vegana', 'Cesta vegana']].forEach(([cls, k, nome]) => {
+    const pts = s.map((d, i) => `${X(xs[i])},${Y(d[k])}`).join(' ');
+    if (s.length > 1) html += `<polyline points="${pts}" fill="none" stroke="var(--${cls})" stroke-width="2" stroke-linejoin="round"/>`;
+    s.forEach((d, i) => html += `<circle cx="${X(xs[i])}" cy="${Y(d[k])}" r="4.5" fill="var(--${cls})" stroke="var(--surface-1)" stroke-width="2"/>`);
+    const last = s[s.length - 1];
+    html += `<text x="${X(xs[xs.length - 1]) + 12}" y="${Y(last[k]) + 4}" font-size="12" fill="var(--text-primary)">${nome} <tspan fill="var(--text-secondary)">${brl(last[k])}</tspan></text>`;
+  });
+  svg.innerHTML = html;
+  // camada de hover: uma faixa por coleta
+  s.forEach((d, i) => {
+    const r = document.createElementNS(ns, 'rect');
+    const w = Math.max(24, (W - m.l - m.r) / Math.max(s.length, 8));
+    r.setAttribute('x', X(xs[i]) - w / 2); r.setAttribute('y', m.t); r.setAttribute('width', w); r.setAttribute('height', H - m.t - m.b); r.setAttribute('fill', 'transparent');
+    comTooltip(r, `<b>${dataBR(d.data)}</b><br>Comum ${brl(d.cesta_comum)}<br>Vegana ${brl(d.cesta_vegana)} (${pct(d.diferenca_pct)})`);
+    svg.append(r);
+  });
+  box.append(svg);
+  if (s.length === 1) document.getElementById('evo-desc').textContent = `Total da cesta do mês com o melhor preço de Cuiabá. A série começou em ${dataBR(s[0].data)} e ganha um ponto por semana.`;
+})();
+
+// faltas
+document.getElementById('faltas').append(...faltam.map(f => {
+  const n = f.semanas_comper + f.semanas_atacadao;
+  return el('div', { className: 'falta' + (n ? ' achou' : '') },
+    `${f.produto_buscado}<div class="st">${n ? `à venda em ${n} ${n === 1 ? 'coleta' : 'coletas'}` : `não achado em ${f.coletas} ${f.coletas === 1 ? 'coleta' : 'coletas'}`}</div>`);
+}));
+
+// tabela
+const NOMES_CESTA = { base: 'Base', comum: 'Comum', vegana: 'Vegana' };
+document.getElementById('tabela').innerHTML =
+  `<thead><tr><th>Item</th><th>Cesta</th><th class="num">Comper</th><th class="num">Atacadão</th></tr></thead><tbody>` +
+  D.itens.map(i => `<tr><td>${i.nome}</td><td><span class="tag">${NOMES_CESTA[i.cesta]}</span></td>` +
+    `<td class="num">${i.comper != null ? brl(i.comper) + '/' + i.unidade + `<small>${i.comper_produto}</small>` : '<span style="color:var(--text-tertiary)">indisponível</span>'}</td>` +
+    `<td class="num">${i.atacadao != null ? brl(i.atacadao) + '/' + i.unidade + `<small>${i.atacadao_produto}</small>` : '<span style="color:var(--text-tertiary)">indisponível</span>'}</td></tr>`).join('') + '</tbody>';
+</script>
+</body>
+</html>

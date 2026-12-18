@@ -1,0 +1,19 @@
+item,nome,cesta,par,unidade,qtd_mes,proteina_100g
+arroz,Arroz branco,base,,kg,5,
+feijao,Feijão carioca,base,,kg,2,
+macarrao,Macarrão de sêmola,base,,kg,1,
+oleo,Óleo de soja,base,,L,0.9,
+acucar,Açúcar refinado,base,,kg,1,
+cafe,Café,base,,kg,0.5,
+banana,Banana,base,,kg,2,
+tomate,Tomate,base,,kg,1,
+carne_moida,Carne moída bovina,comum,proteina_1,kg,1.5,20.0
+frango,Peito de frango,comum,proteina_2,kg,1.5,21.5
+ovos,Ovos,comum,proteina_3,kg,1.2,13.0
+leite,Leite integral,comum,leite,L,4,
+maionese,Maionese,comum,maionese,kg,0.5,
+lentilha,Lentilha,vegana,proteina_1,kg,,23.2
+grao_de_bico,Grão-de-bico,vegana,proteina_2,kg,,21.2
+pts,Proteína de soja texturizada,vegana,proteina_3,kg,,50.0
+bebida_vegetal,Bebida vegetal,vegana,leite,L,4,
+maionese_vegana,Maionese vegana,vegana,maionese,kg,0.5,
