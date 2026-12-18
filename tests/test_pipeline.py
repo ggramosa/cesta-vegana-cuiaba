@@ -84,3 +84,12 @@ def test_consultas_tem_nome_e_terminam_em_select():
     blocos = pl.consultas((pl.SQL / "analises.sql").read_text(encoding="utf-8"))
     assert {"cestas", "pares", "evolucao", "disponibilidade"} <= set(blocos)
     assert all(b[-1].upper().startswith(("SELECT", "WITH")) for b in blocos.values())
+
+
+def test_trocas_explicam_a_diferenca_entre_as_cestas(saidas):
+    # a base é igual nas duas cestas, então a diferença tem que ser a soma do que cada troca muda
+    pares = saidas["pares"].query("escopo == 'cuiaba'")
+    linha = saidas["cestas"].query("escopo == 'cuiaba'").iloc[0]
+    usados = pares[pares.par.isin(linha.pares_lista.split(", "))]
+    diferenca = (usados.vegano_mes - usados.comum_mes).sum()
+    assert linha.cesta_vegana - linha.cesta_comum == pytest.approx(diferenca, abs=0.05)

@@ -14,7 +14,11 @@ window.PAINEL = {
    "vegano_preco_unit": 16.67,
    "diferenca_pct": 193.0,
    "comum_preco_100g_proteina": null,
-   "vegano_preco_100g_proteina": null
+   "vegano_preco_100g_proteina": null,
+   "comum_qtd_mes": 4.0,
+   "vegano_qtd_mes": 4.0,
+   "comum_mes": 22.76,
+   "vegano_mes": 66.68
   },
   {
    "data": "2026-12-18",
@@ -27,7 +31,11 @@ window.PAINEL = {
    "vegano_preco_unit": 18.72,
    "diferenca_pct": 17.7,
    "comum_preco_100g_proteina": 7.4,
-   "vegano_preco_100g_proteina": 8.83
+   "vegano_preco_100g_proteina": 8.83,
+   "comum_qtd_mes": 1.5,
+   "vegano_qtd_mes": 1.521,
+   "comum_mes": 23.85,
+   "vegano_mes": 28.47
   },
   {
    "data": "2026-12-18",
@@ -40,7 +48,11 @@ window.PAINEL = {
    "vegano_preco_unit": 24.9,
    "diferenca_pct": 283.7,
    "comum_preco_100g_proteina": null,
-   "vegano_preco_100g_proteina": null
+   "vegano_preco_100g_proteina": null,
+   "comum_qtd_mes": 4.0,
+   "vegano_qtd_mes": 4.0,
+   "comum_mes": 25.96,
+   "vegano_mes": 99.6
   },
   {
    "data": "2026-12-18",
@@ -53,7 +65,11 @@ window.PAINEL = {
    "vegano_preco_unit": 62.66,
    "diferenca_pct": 10.5,
    "comum_preco_100g_proteina": null,
-   "vegano_preco_100g_proteina": null
+   "vegano_preco_100g_proteina": null,
+   "comum_qtd_mes": 0.5,
+   "vegano_qtd_mes": 0.5,
+   "comum_mes": 28.34,
+   "vegano_mes": 31.33
   },
   {
    "data": "2026-12-18",
@@ -66,7 +82,11 @@ window.PAINEL = {
    "vegano_preco_unit": 35.72,
    "diferenca_pct": -12.8,
    "comum_preco_100g_proteina": 20.49,
-   "vegano_preco_100g_proteina": 15.4
+   "vegano_preco_100g_proteina": 15.4,
+   "comum_qtd_mes": 1.5,
+   "vegano_qtd_mes": 1.293,
+   "comum_mes": 61.47,
+   "vegano_mes": 46.19
   },
   {
    "data": "2026-12-18",
@@ -79,7 +99,11 @@ window.PAINEL = {
    "vegano_preco_unit": 31.22,
    "diferenca_pct": 24.9,
    "comum_preco_100g_proteina": 11.62,
-   "vegano_preco_100g_proteina": 14.73
+   "vegano_preco_100g_proteina": 14.73,
+   "comum_qtd_mes": 1.5,
+   "vegano_qtd_mes": 1.521,
+   "comum_mes": 37.48,
+   "vegano_mes": 47.49
   },
   {
    "data": "2026-12-18",
@@ -92,7 +116,11 @@ window.PAINEL = {
    "vegano_preco_unit": 16.67,
    "diferenca_pct": 193.0,
    "comum_preco_100g_proteina": null,
-   "vegano_preco_100g_proteina": null
+   "vegano_preco_100g_proteina": null,
+   "comum_qtd_mes": 4.0,
+   "vegano_qtd_mes": 4.0,
+   "comum_mes": 22.76,
+   "vegano_mes": 66.68
   },
   {
    "data": "2026-12-18",
@@ -105,7 +133,11 @@ window.PAINEL = {
    "vegano_preco_unit": 62.66,
    "diferenca_pct": 65.1,
    "comum_preco_100g_proteina": null,
-   "vegano_preco_100g_proteina": null
+   "vegano_preco_100g_proteina": null,
+   "comum_qtd_mes": 0.5,
+   "vegano_qtd_mes": 0.5,
+   "comum_mes": 18.98,
+   "vegano_mes": 31.33
   },
   {
    "data": "2026-12-18",
@@ -118,7 +150,11 @@ window.PAINEL = {
    "vegano_preco_unit": 24.95,
    "diferenca_pct": -39.1,
    "comum_preco_100g_proteina": 20.49,
-   "vegano_preco_100g_proteina": 10.75
+   "vegano_preco_100g_proteina": 10.75,
+   "comum_qtd_mes": 1.5,
+   "vegano_qtd_mes": 1.293,
+   "comum_mes": 61.47,
+   "vegano_mes": 32.26
   },
   {
    "data": "2026-12-18",
@@ -131,7 +167,11 @@ window.PAINEL = {
    "vegano_preco_unit": 18.72,
    "diferenca_pct": 17.7,
    "comum_preco_100g_proteina": 7.4,
-   "vegano_preco_100g_proteina": 8.83
+   "vegano_preco_100g_proteina": 8.83,
+   "comum_qtd_mes": 1.5,
+   "vegano_qtd_mes": 1.521,
+   "comum_mes": 23.85,
+   "vegano_mes": 28.47
   }
  ],
  "cestas": [

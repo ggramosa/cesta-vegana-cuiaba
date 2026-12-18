@@ -10,7 +10,8 @@ SELECT data, mercado AS escopo, item, produto, preco_unit, onde FROM v_mais_bara
 SELECT * FROM v_escopo ORDER BY data, escopo, item;
 
 -- nome: pares
--- cada item da cesta comum contra o seu substituto vegano: preço por kg (ou litro) e por 100 g de proteína
+-- cada item da cesta comum contra o seu substituto vegano: preço por kg (ou litro), por 100 g de proteína
+-- e quanto cada lado pesa na cesta do mês
 WITH comum AS (
     SELECT * FROM itens WHERE cesta = 'comum'
 ), vegana AS (
@@ -26,9 +27,15 @@ SELECT e1.data,
        e2.preco_unit             AS vegano_preco_unit,
        ROUND(100.0 * (e2.preco_unit - e1.preco_unit) / e1.preco_unit, 1) AS diferenca_pct,
        ROUND(e1.preco_unit * 10 / c.proteina_100g, 2) AS comum_preco_100g_proteina,
-       ROUND(e2.preco_unit * 10 / v.proteina_100g, 2) AS vegano_preco_100g_proteina
+       ROUND(e2.preco_unit * 10 / v.proteina_100g, 2) AS vegano_preco_100g_proteina,
+       q1.qtd_mes                AS comum_qtd_mes,
+       q2.qtd_mes                AS vegano_qtd_mes,
+       ROUND(q1.qtd_mes * e1.preco_unit, 2) AS comum_mes,
+       ROUND(q2.qtd_mes * e2.preco_unit, 2) AS vegano_mes
 FROM comum c
 JOIN vegana v ON v.par = c.par
+JOIN v_quantidades q1 ON q1.item = c.item
+JOIN v_quantidades q2 ON q2.item = v.item
 JOIN v_escopo e1 ON e1.item = c.item
 JOIN v_escopo e2 ON e2.item = v.item AND e2.data = e1.data AND e2.escopo = e1.escopo
 ORDER BY e1.data, e1.escopo, c.par;
