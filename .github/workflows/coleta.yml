@@ -28,14 +28,24 @@ jobs:
         run: python coletor/coletar.py --teste
       - if: ${{ !inputs.teste }}
         run: python coletor/coletar.py
+      # Os preços do dia não dá para coletar de novo depois. Por isso eles são salvos aqui,
+      # antes do pipeline e dos testes: se algo falhar adiante, o painel não muda, mas a coleta fica.
+      - name: salvar a coleta
+        if: ${{ !inputs.teste }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw
+          git diff --cached --quiet || git commit -m "Coleta de $(date +%F)"
+          git push
       - run: python etl/pipeline.py
       - run: pytest -q
-      - name: salvar os preços novos
+      - name: salvar as análises e o painel
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data dashboard/dados.js
-          git diff --cached --quiet || git commit -m "Coleta de $(date +%F)"
+          git diff --cached --quiet || git commit -m "Atualiza o painel com a coleta de $(date +%F)"
           git push
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
