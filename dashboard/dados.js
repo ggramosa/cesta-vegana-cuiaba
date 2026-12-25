@@ -1,7 +1,7 @@
 // gerado por etl/pipeline.py, não edite à mão
 window.PAINEL = {
- "atualizado_em": "2026-12-18",
- "coletas": 1,
+ "atualizado_em": "2026-12-25",
+ "coletas": 2,
  "mercados": [
   {
    "mercado": "comper_cuiaba",
@@ -389,6 +389,215 @@ window.PAINEL = {
    "vegano_qtd_mes": 1.521,
    "comum_mes": 23.85,
    "vegano_mes": 28.47
+  },
+  {
+   "data": "2026-12-25",
+   "escopo": "atacadao_asa_norte",
+   "tipo": "loja",
+   "cidade": "brasilia",
+   "par": "leite",
+   "comum": "Leite integral",
+   "vegano": "Bebida vegetal",
+   "unidade": "L",
+   "comum_preco_unit": 5.49,
+   "vegano_preco_unit": 21.99,
+   "diferenca_pct": 300.5,
+   "comum_preco_100g_proteina": null,
+   "vegano_preco_100g_proteina": null,
+   "comum_qtd_mes": 4.0,
+   "vegano_qtd_mes": 4.0,
+   "comum_mes": 21.96,
+   "vegano_mes": 87.96
+  },
+  {
+   "data": "2026-12-25",
+   "escopo": "atacadao_asa_norte",
+   "tipo": "loja",
+   "cidade": "brasilia",
+   "par": "proteina_1",
+   "comum": "Carne moída bovina",
+   "vegano": "Lentilha",
+   "unidade": "kg",
+   "comum_preco_unit": 19.8,
+   "vegano_preco_unit": 22.98,
+   "diferenca_pct": 16.1,
+   "comum_preco_100g_proteina": 9.9,
+   "vegano_preco_100g_proteina": 9.91,
+   "comum_qtd_mes": 1.5,
+   "vegano_qtd_mes": 1.293,
+   "comum_mes": 29.7,
+   "vegano_mes": 29.71
+  },
+  {
+   "data": "2026-12-25",
+   "escopo": "atacadao_asa_norte",
+   "tipo": "loja",
+   "cidade": "brasilia",
+   "par": "proteina_2",
+   "comum": "Peito de frango",
+   "vegano": "Grão-de-bico",
+   "unidade": "kg",
+   "comum_preco_unit": 18.99,
+   "vegano_preco_unit": 14.58,
+   "diferenca_pct": -23.2,
+   "comum_preco_100g_proteina": 8.83,
+   "vegano_preco_100g_proteina": 6.88,
+   "comum_qtd_mes": 1.5,
+   "vegano_qtd_mes": 1.521,
+   "comum_mes": 28.48,
+   "vegano_mes": 22.18
+  },
+  {
+   "data": "2026-12-25",
+   "escopo": "atacadao_sia",
+   "tipo": "loja",
+   "cidade": "brasilia",
+   "par": "leite",
+   "comum": "Leite integral",
+   "vegano": "Bebida vegetal",
+   "unidade": "L",
+   "comum_preco_unit": 5.69,
+   "vegano_preco_unit": 21.99,
+   "diferenca_pct": 286.5,
+   "comum_preco_100g_proteina": null,
+   "vegano_preco_100g_proteina": null,
+   "comum_qtd_mes": 4.0,
+   "vegano_qtd_mes": 4.0,
+   "comum_mes": 22.76,
+   "vegano_mes": 87.96
+  },
+  {
+   "data": "2026-12-25",
+   "escopo": "brasilia",
+   "tipo": "cidade",
+   "cidade": "brasilia",
+   "par": "leite",
+   "comum": "Leite integral",
+   "vegano": "Bebida vegetal",
+   "unidade": "L",
+   "comum_preco_unit": 5.49,
+   "vegano_preco_unit": 21.99,
+   "diferenca_pct": 300.5,
+   "comum_preco_100g_proteina": null,
+   "vegano_preco_100g_proteina": null,
+   "comum_qtd_mes": 4.0,
+   "vegano_qtd_mes": 4.0,
+   "comum_mes": 21.96,
+   "vegano_mes": 87.96
+  },
+  {
+   "data": "2026-12-25",
+   "escopo": "brasilia",
+   "tipo": "cidade",
+   "cidade": "brasilia",
+   "par": "proteina_1",
+   "comum": "Carne moída bovina",
+   "vegano": "Lentilha",
+   "unidade": "kg",
+   "comum_preco_unit": 19.8,
+   "vegano_preco_unit": 22.98,
+   "diferenca_pct": 16.1,
+   "comum_preco_100g_proteina": 9.9,
+   "vegano_preco_100g_proteina": 9.91,
+   "comum_qtd_mes": 1.5,
+   "vegano_qtd_mes": 1.293,
+   "comum_mes": 29.7,
+   "vegano_mes": 29.71
+  },
+  {
+   "data": "2026-12-25",
+   "escopo": "brasilia",
+   "tipo": "cidade",
+   "cidade": "brasilia",
+   "par": "proteina_2",
+   "comum": "Peito de frango",
+   "vegano": "Grão-de-bico",
+   "unidade": "kg",
+   "comum_preco_unit": 18.99,
+   "vegano_preco_unit": 14.58,
+   "diferenca_pct": -23.2,
+   "comum_preco_100g_proteina": 8.83,
+   "vegano_preco_100g_proteina": 6.88,
+   "comum_qtd_mes": 1.5,
+   "vegano_qtd_mes": 1.521,
+   "comum_mes": 28.48,
+   "vegano_mes": 22.18
+  },
+  {
+   "data": "2026-12-25",
+   "escopo": "atacadao_cuiaba",
+   "tipo": "loja",
+   "cidade": "cuiaba",
+   "par": "leite",
+   "comum": "Leite integral",
+   "vegano": "Bebida vegetal",
+   "unidade": "L",
+   "comum_preco_unit": 6.39,
+   "vegano_preco_unit": 16.67,
+   "diferenca_pct": 160.9,
+   "comum_preco_100g_proteina": null,
+   "vegano_preco_100g_proteina": null,
+   "comum_qtd_mes": 4.0,
+   "vegano_qtd_mes": 4.0,
+   "comum_mes": 25.56,
+   "vegano_mes": 66.68
+  },
+  {
+   "data": "2026-12-25",
+   "escopo": "atacadao_cuiaba",
+   "tipo": "loja",
+   "cidade": "cuiaba",
+   "par": "proteina_2",
+   "comum": "Peito de frango",
+   "vegano": "Grão-de-bico",
+   "unidade": "kg",
+   "comum_preco_unit": 18.5,
+   "vegano_preco_unit": 18.72,
+   "diferenca_pct": 1.2,
+   "comum_preco_100g_proteina": 8.6,
+   "vegano_preco_100g_proteina": 8.83,
+   "comum_qtd_mes": 1.5,
+   "vegano_qtd_mes": 1.521,
+   "comum_mes": 27.75,
+   "vegano_mes": 28.47
+  },
+  {
+   "data": "2026-12-25",
+   "escopo": "cuiaba",
+   "tipo": "cidade",
+   "cidade": "cuiaba",
+   "par": "leite",
+   "comum": "Leite integral",
+   "vegano": "Bebida vegetal",
+   "unidade": "L",
+   "comum_preco_unit": 6.39,
+   "vegano_preco_unit": 16.67,
+   "diferenca_pct": 160.9,
+   "comum_preco_100g_proteina": null,
+   "vegano_preco_100g_proteina": null,
+   "comum_qtd_mes": 4.0,
+   "vegano_qtd_mes": 4.0,
+   "comum_mes": 25.56,
+   "vegano_mes": 66.68
+  },
+  {
+   "data": "2026-12-25",
+   "escopo": "cuiaba",
+   "tipo": "cidade",
+   "cidade": "cuiaba",
+   "par": "proteina_2",
+   "comum": "Peito de frango",
+   "vegano": "Grão-de-bico",
+   "unidade": "kg",
+   "comum_preco_unit": 18.5,
+   "vegano_preco_unit": 18.72,
+   "diferenca_pct": 1.2,
+   "comum_preco_100g_proteina": 8.6,
+   "vegano_preco_100g_proteina": 8.83,
+   "comum_qtd_mes": 1.5,
+   "vegano_qtd_mes": 1.521,
+   "comum_mes": 27.75,
+   "vegano_mes": 28.47
   }
  ],
  "cestas": [
@@ -463,6 +672,66 @@ window.PAINEL = {
    "itens_base": 7,
    "pares": 4,
    "pares_lista": "leite, maionese, proteina_1, proteina_2"
+  },
+  {
+   "data": "2026-12-25",
+   "escopo": "brasilia",
+   "tipo": "cidade",
+   "cidade": "brasilia",
+   "cesta_comum": 176.79,
+   "cesta_vegana": 236.49,
+   "diferenca_pct": 33.8,
+   "itens_base": 7,
+   "pares": 3,
+   "pares_lista": "leite, proteina_1, proteina_2"
+  },
+  {
+   "data": "2026-12-25",
+   "escopo": "atacadao_asa_norte",
+   "tipo": "loja",
+   "cidade": "brasilia",
+   "cesta_comum": 176.79,
+   "cesta_vegana": 236.49,
+   "diferenca_pct": 33.8,
+   "itens_base": 7,
+   "pares": 3,
+   "pares_lista": "leite, proteina_1, proteina_2"
+  },
+  {
+   "data": "2026-12-25",
+   "escopo": "atacadao_sia",
+   "tipo": "loja",
+   "cidade": "brasilia",
+   "cesta_comum": 93.66,
+   "cesta_vegana": 158.86,
+   "diferenca_pct": 69.6,
+   "itens_base": 3,
+   "pares": 1,
+   "pares_lista": "leite"
+  },
+  {
+   "data": "2026-12-25",
+   "escopo": "cuiaba",
+   "tipo": "cidade",
+   "cidade": "cuiaba",
+   "cesta_comum": 160.15,
+   "cesta_vegana": 202.0,
+   "diferenca_pct": 26.1,
+   "itens_base": 8,
+   "pares": 2,
+   "pares_lista": "leite, proteina_2"
+  },
+  {
+   "data": "2026-12-25",
+   "escopo": "atacadao_cuiaba",
+   "tipo": "loja",
+   "cidade": "cuiaba",
+   "cesta_comum": 160.15,
+   "cesta_vegana": 202.0,
+   "diferenca_pct": 26.1,
+   "itens_base": 8,
+   "pares": 2,
+   "pares_lista": "leite, proteina_2"
   }
  ],
  "evolucao": [
@@ -477,6 +746,16 @@ window.PAINEL = {
    "var_vegana_pct": null
   },
   {
+   "data": "2026-12-25",
+   "cidade": "brasilia",
+   "cesta_comum": 176.79,
+   "cesta_vegana": 236.49,
+   "diferenca_pct": 33.8,
+   "pares": 3,
+   "var_comum_pct": -3.3,
+   "var_vegana_pct": -1.0
+  },
+  {
    "data": "2026-12-18",
    "cidade": "cuiaba",
    "cesta_comum": 226.02,
@@ -485,6 +764,16 @@ window.PAINEL = {
    "pares": 4,
    "var_comum_pct": null,
    "var_vegana_pct": null
+  },
+  {
+   "data": "2026-12-25",
+   "cidade": "cuiaba",
+   "cesta_comum": 160.15,
+   "cesta_vegana": 202.0,
+   "diferenca_pct": 26.1,
+   "pares": 2,
+   "var_comum_pct": -29.1,
+   "var_vegana_pct": -21.6
   }
  ],
  "disponibilidade": [
@@ -595,6 +884,87 @@ window.PAINEL = {
    "a_venda": 5,
    "acompanhados": 12,
    "a_venda_pct": 42.0
+  },
+  {
+   "data": "2026-12-25",
+   "cidade": "brasilia",
+   "mercado": "atacadao_asa_norte",
+   "cesta": "base",
+   "a_venda": 13,
+   "acompanhados": 26,
+   "a_venda_pct": 50.0
+  },
+  {
+   "data": "2026-12-25",
+   "cidade": "brasilia",
+   "mercado": "atacadao_asa_norte",
+   "cesta": "comum",
+   "a_venda": 16,
+   "acompanhados": 20,
+   "a_venda_pct": 80.0
+  },
+  {
+   "data": "2026-12-25",
+   "cidade": "brasilia",
+   "mercado": "atacadao_asa_norte",
+   "cesta": "vegana",
+   "a_venda": 7,
+   "acompanhados": 11,
+   "a_venda_pct": 64.0
+  },
+  {
+   "data": "2026-12-25",
+   "cidade": "brasilia",
+   "mercado": "atacadao_sia",
+   "cesta": "base",
+   "a_venda": 3,
+   "acompanhados": 26,
+   "a_venda_pct": 12.0
+  },
+  {
+   "data": "2026-12-25",
+   "cidade": "brasilia",
+   "mercado": "atacadao_sia",
+   "cesta": "comum",
+   "a_venda": 7,
+   "acompanhados": 20,
+   "a_venda_pct": 35.0
+  },
+  {
+   "data": "2026-12-25",
+   "cidade": "brasilia",
+   "mercado": "atacadao_sia",
+   "cesta": "vegana",
+   "a_venda": 1,
+   "acompanhados": 11,
+   "a_venda_pct": 9.0
+  },
+  {
+   "data": "2026-12-25",
+   "cidade": "cuiaba",
+   "mercado": "atacadao_cuiaba",
+   "cesta": "base",
+   "a_venda": 22,
+   "acompanhados": 26,
+   "a_venda_pct": 85.0
+  },
+  {
+   "data": "2026-12-25",
+   "cidade": "cuiaba",
+   "mercado": "atacadao_cuiaba",
+   "cesta": "comum",
+   "a_venda": 12,
+   "acompanhados": 20,
+   "a_venda_pct": 60.0
+  },
+  {
+   "data": "2026-12-25",
+   "cidade": "cuiaba",
+   "mercado": "atacadao_cuiaba",
+   "cesta": "vegana",
+   "a_venda": 5,
+   "acompanhados": 11,
+   "a_venda_pct": 45.0
   }
  ],
  "itens": [
@@ -606,7 +976,7 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "brasilia",
    "mercado": "atacadao_asa_norte",
-   "data": "2026-12-18",
+   "data": "2026-12-25",
    "preco_unit": 5.39,
    "produto": "Açúcar Da Barra Refinado 1kg"
   },
@@ -618,8 +988,8 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "brasilia",
    "mercado": "atacadao_asa_norte",
-   "data": "2026-12-18",
-   "preco_unit": 5.5,
+   "data": "2026-12-25",
+   "preco_unit": 5.6,
    "produto": "Arroz Branco Camil Tipo 1 5kg"
   },
   {
@@ -630,7 +1000,7 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "brasilia",
    "mercado": "atacadao_asa_norte",
-   "data": "2026-12-18",
+   "data": "2026-12-25",
    "preco_unit": 4.0,
    "produto": "Banana Nanica 18kg"
   },
@@ -642,8 +1012,8 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "brasilia",
    "mercado": "atacadao_asa_norte",
-   "data": "2026-12-18",
-   "preco_unit": 43.8,
+   "data": "2026-12-25",
+   "preco_unit": 49.8,
    "produto": "Café 3 Corações Tradicional - Vácuo 500g"
   },
   {
@@ -654,9 +1024,9 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "brasilia",
    "mercado": "atacadao_asa_norte",
-   "data": "2026-12-18",
-   "preco_unit": 7.69,
-   "produto": "Feijão Carioca Dona Dê Tipo 1 1kg"
+   "data": "2026-12-25",
+   "preco_unit": 8.59,
+   "produto": "Feijão Carioca Bulnez Tipo 1 1kg"
   },
   {
    "item": "macarrao",
@@ -666,7 +1036,7 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "brasilia",
    "mercado": "atacadao_asa_norte",
-   "data": "2026-12-18",
+   "data": "2026-12-25",
    "preco_unit": 5.18,
    "produto": "Macarrão de Sêmola Safra Espaguete 500g"
   },
@@ -678,8 +1048,8 @@ window.PAINEL = {
    "unidade": "L",
    "cidade": "brasilia",
    "mercado": "atacadao_asa_norte",
-   "data": "2026-12-18",
-   "preco_unit": 7.72,
+   "data": "2026-12-25",
+   "preco_unit": 8.88,
    "produto": "Óleo de Soja Soya 900ml"
   },
   {
@@ -690,7 +1060,7 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "brasilia",
    "mercado": "atacadao_asa_norte",
-   "data": "2026-12-18",
+   "data": "2026-12-25",
    "preco_unit": null,
    "produto": null
   },
@@ -702,9 +1072,9 @@ window.PAINEL = {
    "unidade": "L",
    "cidade": "brasilia",
    "mercado": "atacadao_asa_norte",
-   "data": "2026-12-18",
-   "preco_unit": 4.69,
-   "produto": "Leite Longa Vida Piracanjuba Com tampa Integral 1L"
+   "data": "2026-12-25",
+   "preco_unit": 5.49,
+   "produto": "Leite Longa Vida Italac Com tampa Integral 1L"
   },
   {
    "item": "maionese",
@@ -714,8 +1084,8 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "brasilia",
    "mercado": "atacadao_asa_norte",
-   "data": "2026-12-18",
-   "preco_unit": 37.96,
+   "data": "2026-12-25",
+   "preco_unit": 38.0,
    "produto": "Maionese Hellmann’s 250g"
   },
   {
@@ -726,7 +1096,7 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "brasilia",
    "mercado": "atacadao_asa_norte",
-   "data": "2026-12-18",
+   "data": "2026-12-25",
    "preco_unit": 19.8,
    "produto": "Carne Bovina Moída Chuletão Congelada 500g"
   },
@@ -738,7 +1108,7 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "brasilia",
    "mercado": "atacadao_asa_norte",
-   "data": "2026-12-18",
+   "data": "2026-12-25",
    "preco_unit": 18.99,
    "produto": "Filé de Peito de Frango Super Frango Congelado 1kg"
   },
@@ -750,8 +1120,8 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "brasilia",
    "mercado": "atacadao_asa_norte",
-   "data": "2026-12-18",
-   "preco_unit": 10.6,
+   "data": "2026-12-25",
+   "preco_unit": 10.39,
    "produto": "Ovo Branco Grande 30 un"
   },
   {
@@ -762,7 +1132,7 @@ window.PAINEL = {
    "unidade": "L",
    "cidade": "brasilia",
    "mercado": "atacadao_asa_norte",
-   "data": "2026-12-18",
+   "data": "2026-12-25",
    "preco_unit": 21.99,
    "produto": "Bebida A Tal da Castanha Amêndoa 1L"
   },
@@ -774,7 +1144,7 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "brasilia",
    "mercado": "atacadao_asa_norte",
-   "data": "2026-12-18",
+   "data": "2026-12-25",
    "preco_unit": null,
    "produto": null
   },
@@ -786,8 +1156,8 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "brasilia",
    "mercado": "atacadao_asa_norte",
-   "data": "2026-12-18",
-   "preco_unit": 20.78,
+   "data": "2026-12-25",
+   "preco_unit": 22.98,
    "produto": "Lentilha Kicaldo 500g"
   },
   {
@@ -798,8 +1168,8 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "brasilia",
    "mercado": "atacadao_asa_norte",
-   "data": "2026-12-18",
-   "preco_unit": 11.98,
+   "data": "2026-12-25",
+   "preco_unit": 14.58,
    "produto": "Grão-de-Bico Kicaldo 500g"
   },
   {
@@ -810,7 +1180,7 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "brasilia",
    "mercado": "atacadao_asa_norte",
-   "data": "2026-12-18",
+   "data": "2026-12-25",
    "preco_unit": null,
    "produto": null
   },
@@ -822,9 +1192,9 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "brasilia",
    "mercado": "atacadao_sia",
-   "data": "2026-12-18",
-   "preco_unit": 5.9,
-   "produto": "Açúcar União Refinado 1kg"
+   "data": "2026-12-25",
+   "preco_unit": null,
+   "produto": null
   },
   {
    "item": "arroz",
@@ -834,8 +1204,8 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "brasilia",
    "mercado": "atacadao_sia",
-   "data": "2026-12-18",
-   "preco_unit": 7.58,
+   "data": "2026-12-25",
+   "preco_unit": 7.6,
    "produto": "Arroz Tio João Agulhinha - Tipo 1 5kg"
   },
   {
@@ -846,9 +1216,9 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "brasilia",
    "mercado": "atacadao_sia",
-   "data": "2026-12-18",
-   "preco_unit": 4.53,
-   "produto": "Banana Nanica Quilo"
+   "data": "2026-12-25",
+   "preco_unit": 4.0,
+   "produto": "Banana Nanica 18kg"
   },
   {
    "item": "cafe",
@@ -858,9 +1228,9 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "brasilia",
    "mercado": "atacadao_sia",
-   "data": "2026-12-18",
-   "preco_unit": 63.98,
-   "produto": "Café Pilão Vácuo 500g"
+   "data": "2026-12-25",
+   "preco_unit": 49.8,
+   "produto": "Café 3 Corações Tradicional - Vácuo 500g"
   },
   {
    "item": "feijao",
@@ -870,9 +1240,9 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "brasilia",
    "mercado": "atacadao_sia",
-   "data": "2026-12-18",
-   "preco_unit": 7.69,
-   "produto": "Feijão Carioca Dona Dê Tipo 1 1kg"
+   "data": "2026-12-25",
+   "preco_unit": null,
+   "produto": null
   },
   {
    "item": "macarrao",
@@ -882,9 +1252,9 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "brasilia",
    "mercado": "atacadao_sia",
-   "data": "2026-12-18",
-   "preco_unit": 5.18,
-   "produto": "Macarrão de Sêmola Safra Espaguete 500g"
+   "data": "2026-12-25",
+   "preco_unit": null,
+   "produto": null
   },
   {
    "item": "oleo",
@@ -894,9 +1264,9 @@ window.PAINEL = {
    "unidade": "L",
    "cidade": "brasilia",
    "mercado": "atacadao_sia",
-   "data": "2026-12-18",
-   "preco_unit": 7.72,
-   "produto": "Óleo de Soja Soya 900ml"
+   "data": "2026-12-25",
+   "preco_unit": null,
+   "produto": null
   },
   {
    "item": "tomate",
@@ -906,9 +1276,9 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "brasilia",
    "mercado": "atacadao_sia",
-   "data": "2026-12-18",
-   "preco_unit": 15.53,
-   "produto": "Tomate Salada Quilo"
+   "data": "2026-12-25",
+   "preco_unit": null,
+   "produto": null
   },
   {
    "item": "leite",
@@ -918,8 +1288,8 @@ window.PAINEL = {
    "unidade": "L",
    "cidade": "brasilia",
    "mercado": "atacadao_sia",
-   "data": "2026-12-18",
-   "preco_unit": 4.69,
+   "data": "2026-12-25",
+   "preco_unit": 5.69,
    "produto": "Leite Longa Vida Piracanjuba Com tampa Integral 1L"
   },
   {
@@ -930,9 +1300,9 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "brasilia",
    "mercado": "atacadao_sia",
-   "data": "2026-12-18",
-   "preco_unit": 37.96,
-   "produto": "Maionese Hellmann’s 250g"
+   "data": "2026-12-25",
+   "preco_unit": null,
+   "produto": null
   },
   {
    "item": "carne_moida",
@@ -942,9 +1312,9 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "brasilia",
    "mercado": "atacadao_sia",
-   "data": "2026-12-18",
-   "preco_unit": 25.8,
-   "produto": "Carne Bovina Moída Tudbom Congelada 500g"
+   "data": "2026-12-25",
+   "preco_unit": 19.8,
+   "produto": "Carne Bovina Moída Chuletão Congelada 500g"
   },
   {
    "item": "frango",
@@ -954,9 +1324,9 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "brasilia",
    "mercado": "atacadao_sia",
-   "data": "2026-12-18",
-   "preco_unit": 19.8,
-   "produto": "Filé de Peito de Frango Seara Congelado 1kg"
+   "data": "2026-12-25",
+   "preco_unit": 18.99,
+   "produto": "Filé de Peito de Frango Super Frango Congelado 1kg"
   },
   {
    "item": "ovos",
@@ -966,8 +1336,8 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "brasilia",
    "mercado": "atacadao_sia",
-   "data": "2026-12-18",
-   "preco_unit": 10.6,
+   "data": "2026-12-25",
+   "preco_unit": 10.39,
    "produto": "Ovo Branco Grande 30 un"
   },
   {
@@ -978,7 +1348,7 @@ window.PAINEL = {
    "unidade": "L",
    "cidade": "brasilia",
    "mercado": "atacadao_sia",
-   "data": "2026-12-18",
+   "data": "2026-12-25",
    "preco_unit": 21.99,
    "produto": "Bebida A Tal da Castanha Amêndoa 1L"
   },
@@ -990,7 +1360,7 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "brasilia",
    "mercado": "atacadao_sia",
-   "data": "2026-12-18",
+   "data": "2026-12-25",
    "preco_unit": null,
    "produto": null
   },
@@ -1002,9 +1372,9 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "brasilia",
    "mercado": "atacadao_sia",
-   "data": "2026-12-18",
-   "preco_unit": 20.78,
-   "produto": "Lentilha Kicaldo 500g"
+   "data": "2026-12-25",
+   "preco_unit": null,
+   "produto": null
   },
   {
    "item": "grao_de_bico",
@@ -1014,9 +1384,9 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "brasilia",
    "mercado": "atacadao_sia",
-   "data": "2026-12-18",
-   "preco_unit": 11.98,
-   "produto": "Grão-de-Bico Kicaldo 500g"
+   "data": "2026-12-25",
+   "preco_unit": null,
+   "produto": null
   },
   {
    "item": "pts",
@@ -1026,7 +1396,7 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "brasilia",
    "mercado": "atacadao_sia",
-   "data": "2026-12-18",
+   "data": "2026-12-25",
    "preco_unit": null,
    "produto": null
   },
@@ -1038,7 +1408,7 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "cuiaba",
    "mercado": "atacadao_cuiaba",
-   "data": "2026-12-18",
+   "data": "2026-12-25",
    "preco_unit": 5.39,
    "produto": "Açúcar Da Barra Refinado 1kg"
   },
@@ -1050,8 +1420,8 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "cuiaba",
    "mercado": "atacadao_cuiaba",
-   "data": "2026-12-18",
-   "preco_unit": 5.38,
+   "data": "2026-12-25",
+   "preco_unit": 5.78,
    "produto": "Arroz Branco Camil Tipo 1 5kg"
   },
   {
@@ -1062,8 +1432,8 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "cuiaba",
    "mercado": "atacadao_cuiaba",
-   "data": "2026-12-18",
-   "preco_unit": 3.83,
+   "data": "2026-12-25",
+   "preco_unit": 4.94,
    "produto": "Banana Nanica 18kg"
   },
   {
@@ -1074,9 +1444,9 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "cuiaba",
    "mercado": "atacadao_cuiaba",
-   "data": "2026-12-18",
-   "preco_unit": 45.8,
-   "produto": "Café Pilão Vácuo 500g"
+   "data": "2026-12-25",
+   "preco_unit": 43.8,
+   "produto": "Café Caboclo Tradicional Vácuo 500g"
   },
   {
    "item": "feijao",
@@ -1086,9 +1456,9 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "cuiaba",
    "mercado": "atacadao_cuiaba",
-   "data": "2026-12-18",
-   "preco_unit": 5.99,
-   "produto": "Feijão Carioca Bulnez Tipo 1 1kg"
+   "data": "2026-12-25",
+   "preco_unit": 6.79,
+   "produto": "Feijão Carioca Dona Dê Tipo 1 1kg"
   },
   {
    "item": "macarrao",
@@ -1098,8 +1468,8 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "cuiaba",
    "mercado": "atacadao_cuiaba",
-   "data": "2026-12-18",
-   "preco_unit": 4.3,
+   "data": "2026-12-25",
+   "preco_unit": 4.5,
    "produto": "Macarrão de Sêmola Safra Espaguete 500g"
   },
   {
@@ -1110,8 +1480,8 @@ window.PAINEL = {
    "unidade": "L",
    "cidade": "cuiaba",
    "mercado": "atacadao_cuiaba",
-   "data": "2026-12-18",
-   "preco_unit": 7.32,
+   "data": "2026-12-25",
+   "preco_unit": 8.28,
    "produto": "Óleo de Soja Liza 900ml"
   },
   {
@@ -1122,7 +1492,7 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "cuiaba",
    "mercado": "atacadao_cuiaba",
-   "data": "2026-12-18",
+   "data": "2026-12-25",
    "preco_unit": 15.24,
    "produto": "Tomate Salada 17Kg"
   },
@@ -1134,9 +1504,9 @@ window.PAINEL = {
    "unidade": "L",
    "cidade": "cuiaba",
    "mercado": "atacadao_cuiaba",
-   "data": "2026-12-18",
-   "preco_unit": 5.69,
-   "produto": "Leite Longa Vida Piracanjuba Com tampa Integral 1L"
+   "data": "2026-12-25",
+   "preco_unit": 6.39,
+   "produto": "Leite Longa Vida Italac Com tampa Integral 1L"
   },
   {
    "item": "maionese",
@@ -1146,9 +1516,9 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "cuiaba",
    "mercado": "atacadao_cuiaba",
-   "data": "2026-12-18",
-   "preco_unit": 37.96,
-   "produto": "Maionese Hellmann’s 250g"
+   "data": "2026-12-25",
+   "preco_unit": 47.46,
+   "produto": "Maionese Hellmann's Tradicional 335g"
   },
   {
    "item": "carne_moida",
@@ -1158,7 +1528,7 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "cuiaba",
    "mercado": "atacadao_cuiaba",
-   "data": "2026-12-18",
+   "data": "2026-12-25",
    "preco_unit": null,
    "produto": null
   },
@@ -1170,9 +1540,9 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "cuiaba",
    "mercado": "atacadao_cuiaba",
-   "data": "2026-12-18",
-   "preco_unit": 15.9,
-   "produto": "Filé de Peito de Frango Lar Congelado 1kg"
+   "data": "2026-12-25",
+   "preco_unit": 18.5,
+   "produto": "Filé de Peito de Frango Seara Congelado 1kg"
   },
   {
    "item": "ovos",
@@ -1182,9 +1552,9 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "cuiaba",
    "mercado": "atacadao_cuiaba",
-   "data": "2026-12-18",
-   "preco_unit": 12.15,
-   "produto": "Ovo Branco Grande Polpa 12 un"
+   "data": "2026-12-25",
+   "preco_unit": 8.9,
+   "produto": "Ovo Branco Grande 20 un"
   },
   {
    "item": "bebida_vegetal",
@@ -1194,7 +1564,7 @@ window.PAINEL = {
    "unidade": "L",
    "cidade": "cuiaba",
    "mercado": "atacadao_cuiaba",
-   "data": "2026-12-18",
+   "data": "2026-12-25",
    "preco_unit": 16.67,
    "produto": "Bebida de Amêndoa Cajueiro Nuts 1L"
   },
@@ -1206,7 +1576,7 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "cuiaba",
    "mercado": "atacadao_cuiaba",
-   "data": "2026-12-18",
+   "data": "2026-12-25",
    "preco_unit": null,
    "produto": null
   },
@@ -1218,9 +1588,9 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "cuiaba",
    "mercado": "atacadao_cuiaba",
-   "data": "2026-12-18",
-   "preco_unit": 24.95,
-   "produto": "Lentilha Mika 400g"
+   "data": "2026-12-25",
+   "preco_unit": 32.37,
+   "produto": "Lentilha Pinduca 400g"
   },
   {
    "item": "grao_de_bico",
@@ -1230,7 +1600,7 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "cuiaba",
    "mercado": "atacadao_cuiaba",
-   "data": "2026-12-18",
+   "data": "2026-12-25",
    "preco_unit": 18.72,
    "produto": "Grão de Bico Pinduca 400g"
   },
@@ -1242,7 +1612,7 @@ window.PAINEL = {
    "unidade": "kg",
    "cidade": "cuiaba",
    "mercado": "atacadao_cuiaba",
-   "data": "2026-12-18",
+   "data": "2026-12-25",
    "preco_unit": null,
    "produto": null
   },
@@ -1468,112 +1838,112 @@ window.PAINEL = {
    "cidade": "brasilia",
    "produto_buscado": "Hambúrguer vegetal",
    "coletas_com": 0,
-   "coletas": 1,
+   "coletas": 2,
    "exemplo": null
   },
   {
    "cidade": "brasilia",
    "produto_buscado": "Iogurte vegetal",
    "coletas_com": 0,
-   "coletas": 1,
+   "coletas": 2,
    "exemplo": null
   },
   {
    "cidade": "brasilia",
    "produto_buscado": "Margarina vegana",
    "coletas_com": 0,
-   "coletas": 1,
+   "coletas": 2,
    "exemplo": null
   },
   {
    "cidade": "brasilia",
    "produto_buscado": "Proteína de soja",
    "coletas_com": 0,
-   "coletas": 1,
+   "coletas": 2,
    "exemplo": null
   },
   {
    "cidade": "brasilia",
    "produto_buscado": "Queijo vegano",
    "coletas_com": 0,
-   "coletas": 1,
+   "coletas": 2,
    "exemplo": null
   },
   {
    "cidade": "brasilia",
    "produto_buscado": "Requeijão vegano",
    "coletas_com": 0,
-   "coletas": 1,
+   "coletas": 2,
    "exemplo": null
   },
   {
    "cidade": "brasilia",
    "produto_buscado": "Salsicha vegana",
    "coletas_com": 0,
-   "coletas": 1,
+   "coletas": 2,
    "exemplo": null
   },
   {
    "cidade": "brasilia",
    "produto_buscado": "Tofu",
    "coletas_com": 0,
-   "coletas": 1,
+   "coletas": 2,
    "exemplo": null
   },
   {
    "cidade": "cuiaba",
    "produto_buscado": "Hambúrguer vegetal",
    "coletas_com": 0,
-   "coletas": 1,
+   "coletas": 2,
    "exemplo": null
   },
   {
    "cidade": "cuiaba",
    "produto_buscado": "Iogurte vegetal",
    "coletas_com": 0,
-   "coletas": 1,
+   "coletas": 2,
    "exemplo": null
   },
   {
    "cidade": "cuiaba",
    "produto_buscado": "Margarina vegana",
    "coletas_com": 0,
-   "coletas": 1,
+   "coletas": 2,
    "exemplo": null
   },
   {
    "cidade": "cuiaba",
    "produto_buscado": "Proteína de soja",
    "coletas_com": 0,
-   "coletas": 1,
+   "coletas": 2,
    "exemplo": null
   },
   {
    "cidade": "cuiaba",
    "produto_buscado": "Queijo vegano",
    "coletas_com": 0,
-   "coletas": 1,
+   "coletas": 2,
    "exemplo": null
   },
   {
    "cidade": "cuiaba",
    "produto_buscado": "Requeijão vegano",
    "coletas_com": 0,
-   "coletas": 1,
+   "coletas": 2,
    "exemplo": null
   },
   {
    "cidade": "cuiaba",
    "produto_buscado": "Salsicha vegana",
    "coletas_com": 0,
-   "coletas": 1,
+   "coletas": 2,
    "exemplo": null
   },
   {
    "cidade": "cuiaba",
    "produto_buscado": "Tofu",
    "coletas_com": 0,
-   "coletas": 1,
+   "coletas": 2,
    "exemplo": null
   }
  ]

@@ -1,58 +1,58 @@
 item,nome,cesta,par,unidade,cidade,mercado,data,preco_unit,produto
-acucar,Açúcar refinado,base,,kg,brasilia,atacadao_asa_norte,2026-12-18,5.39,Açúcar Da Barra Refinado 1kg
-arroz,Arroz branco,base,,kg,brasilia,atacadao_asa_norte,2026-12-18,5.5,Arroz Branco Camil Tipo 1 5kg
-banana,Banana,base,,kg,brasilia,atacadao_asa_norte,2026-12-18,4.0,Banana Nanica 18kg
-cafe,Café,base,,kg,brasilia,atacadao_asa_norte,2026-12-18,43.8,Café 3 Corações Tradicional - Vácuo 500g
-feijao,Feijão carioca,base,,kg,brasilia,atacadao_asa_norte,2026-12-18,7.69,Feijão Carioca Dona Dê Tipo 1 1kg
-macarrao,Macarrão de sêmola,base,,kg,brasilia,atacadao_asa_norte,2026-12-18,5.18,Macarrão de Sêmola Safra Espaguete 500g
-oleo,Óleo de soja,base,,L,brasilia,atacadao_asa_norte,2026-12-18,7.72,Óleo de Soja Soya 900ml
-tomate,Tomate,base,,kg,brasilia,atacadao_asa_norte,2026-12-18,,
-leite,Leite integral,comum,leite,L,brasilia,atacadao_asa_norte,2026-12-18,4.69,Leite Longa Vida Piracanjuba Com tampa Integral 1L
-maionese,Maionese,comum,maionese,kg,brasilia,atacadao_asa_norte,2026-12-18,37.96,Maionese Hellmann’s 250g
-carne_moida,Carne moída bovina,comum,proteina_1,kg,brasilia,atacadao_asa_norte,2026-12-18,19.8,Carne Bovina Moída Chuletão Congelada 500g
-frango,Peito de frango,comum,proteina_2,kg,brasilia,atacadao_asa_norte,2026-12-18,18.99,Filé de Peito de Frango Super Frango Congelado 1kg
-ovos,Ovos,comum,proteina_3,kg,brasilia,atacadao_asa_norte,2026-12-18,10.6,Ovo Branco Grande 30 un
-bebida_vegetal,Bebida vegetal,vegana,leite,L,brasilia,atacadao_asa_norte,2026-12-18,21.99,Bebida A Tal da Castanha Amêndoa 1L
-maionese_vegana,Maionese vegana,vegana,maionese,kg,brasilia,atacadao_asa_norte,2026-12-18,,
-lentilha,Lentilha,vegana,proteina_1,kg,brasilia,atacadao_asa_norte,2026-12-18,20.78,Lentilha Kicaldo 500g
-grao_de_bico,Grão-de-bico,vegana,proteina_2,kg,brasilia,atacadao_asa_norte,2026-12-18,11.98,Grão-de-Bico Kicaldo 500g
-pts,Proteína de soja texturizada,vegana,proteina_3,kg,brasilia,atacadao_asa_norte,2026-12-18,,
-acucar,Açúcar refinado,base,,kg,brasilia,atacadao_sia,2026-12-18,5.9,Açúcar União Refinado 1kg
-arroz,Arroz branco,base,,kg,brasilia,atacadao_sia,2026-12-18,7.58,Arroz Tio João Agulhinha - Tipo 1 5kg
-banana,Banana,base,,kg,brasilia,atacadao_sia,2026-12-18,4.53,Banana Nanica Quilo
-cafe,Café,base,,kg,brasilia,atacadao_sia,2026-12-18,63.98,Café Pilão Vácuo 500g
-feijao,Feijão carioca,base,,kg,brasilia,atacadao_sia,2026-12-18,7.69,Feijão Carioca Dona Dê Tipo 1 1kg
-macarrao,Macarrão de sêmola,base,,kg,brasilia,atacadao_sia,2026-12-18,5.18,Macarrão de Sêmola Safra Espaguete 500g
-oleo,Óleo de soja,base,,L,brasilia,atacadao_sia,2026-12-18,7.72,Óleo de Soja Soya 900ml
-tomate,Tomate,base,,kg,brasilia,atacadao_sia,2026-12-18,15.53,Tomate Salada Quilo
-leite,Leite integral,comum,leite,L,brasilia,atacadao_sia,2026-12-18,4.69,Leite Longa Vida Piracanjuba Com tampa Integral 1L
-maionese,Maionese,comum,maionese,kg,brasilia,atacadao_sia,2026-12-18,37.96,Maionese Hellmann’s 250g
-carne_moida,Carne moída bovina,comum,proteina_1,kg,brasilia,atacadao_sia,2026-12-18,25.8,Carne Bovina Moída Tudbom Congelada 500g
-frango,Peito de frango,comum,proteina_2,kg,brasilia,atacadao_sia,2026-12-18,19.8,Filé de Peito de Frango Seara Congelado 1kg
-ovos,Ovos,comum,proteina_3,kg,brasilia,atacadao_sia,2026-12-18,10.6,Ovo Branco Grande 30 un
-bebida_vegetal,Bebida vegetal,vegana,leite,L,brasilia,atacadao_sia,2026-12-18,21.99,Bebida A Tal da Castanha Amêndoa 1L
-maionese_vegana,Maionese vegana,vegana,maionese,kg,brasilia,atacadao_sia,2026-12-18,,
-lentilha,Lentilha,vegana,proteina_1,kg,brasilia,atacadao_sia,2026-12-18,20.78,Lentilha Kicaldo 500g
-grao_de_bico,Grão-de-bico,vegana,proteina_2,kg,brasilia,atacadao_sia,2026-12-18,11.98,Grão-de-Bico Kicaldo 500g
-pts,Proteína de soja texturizada,vegana,proteina_3,kg,brasilia,atacadao_sia,2026-12-18,,
-acucar,Açúcar refinado,base,,kg,cuiaba,atacadao_cuiaba,2026-12-18,5.39,Açúcar Da Barra Refinado 1kg
-arroz,Arroz branco,base,,kg,cuiaba,atacadao_cuiaba,2026-12-18,5.38,Arroz Branco Camil Tipo 1 5kg
-banana,Banana,base,,kg,cuiaba,atacadao_cuiaba,2026-12-18,3.83,Banana Nanica 18kg
-cafe,Café,base,,kg,cuiaba,atacadao_cuiaba,2026-12-18,45.8,Café Pilão Vácuo 500g
-feijao,Feijão carioca,base,,kg,cuiaba,atacadao_cuiaba,2026-12-18,5.99,Feijão Carioca Bulnez Tipo 1 1kg
-macarrao,Macarrão de sêmola,base,,kg,cuiaba,atacadao_cuiaba,2026-12-18,4.3,Macarrão de Sêmola Safra Espaguete 500g
-oleo,Óleo de soja,base,,L,cuiaba,atacadao_cuiaba,2026-12-18,7.32,Óleo de Soja Liza 900ml
-tomate,Tomate,base,,kg,cuiaba,atacadao_cuiaba,2026-12-18,15.24,Tomate Salada 17Kg
-leite,Leite integral,comum,leite,L,cuiaba,atacadao_cuiaba,2026-12-18,5.69,Leite Longa Vida Piracanjuba Com tampa Integral 1L
-maionese,Maionese,comum,maionese,kg,cuiaba,atacadao_cuiaba,2026-12-18,37.96,Maionese Hellmann’s 250g
-carne_moida,Carne moída bovina,comum,proteina_1,kg,cuiaba,atacadao_cuiaba,2026-12-18,,
-frango,Peito de frango,comum,proteina_2,kg,cuiaba,atacadao_cuiaba,2026-12-18,15.9,Filé de Peito de Frango Lar Congelado 1kg
-ovos,Ovos,comum,proteina_3,kg,cuiaba,atacadao_cuiaba,2026-12-18,12.15,Ovo Branco Grande Polpa 12 un
-bebida_vegetal,Bebida vegetal,vegana,leite,L,cuiaba,atacadao_cuiaba,2026-12-18,16.67,Bebida de Amêndoa Cajueiro Nuts 1L
-maionese_vegana,Maionese vegana,vegana,maionese,kg,cuiaba,atacadao_cuiaba,2026-12-18,,
-lentilha,Lentilha,vegana,proteina_1,kg,cuiaba,atacadao_cuiaba,2026-12-18,24.95,Lentilha Mika 400g
-grao_de_bico,Grão-de-bico,vegana,proteina_2,kg,cuiaba,atacadao_cuiaba,2026-12-18,18.72,Grão de Bico Pinduca 400g
-pts,Proteína de soja texturizada,vegana,proteina_3,kg,cuiaba,atacadao_cuiaba,2026-12-18,,
+acucar,Açúcar refinado,base,,kg,brasilia,atacadao_asa_norte,2026-12-25,5.39,Açúcar Da Barra Refinado 1kg
+arroz,Arroz branco,base,,kg,brasilia,atacadao_asa_norte,2026-12-25,5.6,Arroz Branco Camil Tipo 1 5kg
+banana,Banana,base,,kg,brasilia,atacadao_asa_norte,2026-12-25,4.0,Banana Nanica 18kg
+cafe,Café,base,,kg,brasilia,atacadao_asa_norte,2026-12-25,49.8,Café 3 Corações Tradicional - Vácuo 500g
+feijao,Feijão carioca,base,,kg,brasilia,atacadao_asa_norte,2026-12-25,8.59,Feijão Carioca Bulnez Tipo 1 1kg
+macarrao,Macarrão de sêmola,base,,kg,brasilia,atacadao_asa_norte,2026-12-25,5.18,Macarrão de Sêmola Safra Espaguete 500g
+oleo,Óleo de soja,base,,L,brasilia,atacadao_asa_norte,2026-12-25,8.88,Óleo de Soja Soya 900ml
+tomate,Tomate,base,,kg,brasilia,atacadao_asa_norte,2026-12-25,,
+leite,Leite integral,comum,leite,L,brasilia,atacadao_asa_norte,2026-12-25,5.49,Leite Longa Vida Italac Com tampa Integral 1L
+maionese,Maionese,comum,maionese,kg,brasilia,atacadao_asa_norte,2026-12-25,38.0,Maionese Hellmann’s 250g
+carne_moida,Carne moída bovina,comum,proteina_1,kg,brasilia,atacadao_asa_norte,2026-12-25,19.8,Carne Bovina Moída Chuletão Congelada 500g
+frango,Peito de frango,comum,proteina_2,kg,brasilia,atacadao_asa_norte,2026-12-25,18.99,Filé de Peito de Frango Super Frango Congelado 1kg
+ovos,Ovos,comum,proteina_3,kg,brasilia,atacadao_asa_norte,2026-12-25,10.39,Ovo Branco Grande 30 un
+bebida_vegetal,Bebida vegetal,vegana,leite,L,brasilia,atacadao_asa_norte,2026-12-25,21.99,Bebida A Tal da Castanha Amêndoa 1L
+maionese_vegana,Maionese vegana,vegana,maionese,kg,brasilia,atacadao_asa_norte,2026-12-25,,
+lentilha,Lentilha,vegana,proteina_1,kg,brasilia,atacadao_asa_norte,2026-12-25,22.98,Lentilha Kicaldo 500g
+grao_de_bico,Grão-de-bico,vegana,proteina_2,kg,brasilia,atacadao_asa_norte,2026-12-25,14.58,Grão-de-Bico Kicaldo 500g
+pts,Proteína de soja texturizada,vegana,proteina_3,kg,brasilia,atacadao_asa_norte,2026-12-25,,
+acucar,Açúcar refinado,base,,kg,brasilia,atacadao_sia,2026-12-25,,
+arroz,Arroz branco,base,,kg,brasilia,atacadao_sia,2026-12-25,7.6,Arroz Tio João Agulhinha - Tipo 1 5kg
+banana,Banana,base,,kg,brasilia,atacadao_sia,2026-12-25,4.0,Banana Nanica 18kg
+cafe,Café,base,,kg,brasilia,atacadao_sia,2026-12-25,49.8,Café 3 Corações Tradicional - Vácuo 500g
+feijao,Feijão carioca,base,,kg,brasilia,atacadao_sia,2026-12-25,,
+macarrao,Macarrão de sêmola,base,,kg,brasilia,atacadao_sia,2026-12-25,,
+oleo,Óleo de soja,base,,L,brasilia,atacadao_sia,2026-12-25,,
+tomate,Tomate,base,,kg,brasilia,atacadao_sia,2026-12-25,,
+leite,Leite integral,comum,leite,L,brasilia,atacadao_sia,2026-12-25,5.69,Leite Longa Vida Piracanjuba Com tampa Integral 1L
+maionese,Maionese,comum,maionese,kg,brasilia,atacadao_sia,2026-12-25,,
+carne_moida,Carne moída bovina,comum,proteina_1,kg,brasilia,atacadao_sia,2026-12-25,19.8,Carne Bovina Moída Chuletão Congelada 500g
+frango,Peito de frango,comum,proteina_2,kg,brasilia,atacadao_sia,2026-12-25,18.99,Filé de Peito de Frango Super Frango Congelado 1kg
+ovos,Ovos,comum,proteina_3,kg,brasilia,atacadao_sia,2026-12-25,10.39,Ovo Branco Grande 30 un
+bebida_vegetal,Bebida vegetal,vegana,leite,L,brasilia,atacadao_sia,2026-12-25,21.99,Bebida A Tal da Castanha Amêndoa 1L
+maionese_vegana,Maionese vegana,vegana,maionese,kg,brasilia,atacadao_sia,2026-12-25,,
+lentilha,Lentilha,vegana,proteina_1,kg,brasilia,atacadao_sia,2026-12-25,,
+grao_de_bico,Grão-de-bico,vegana,proteina_2,kg,brasilia,atacadao_sia,2026-12-25,,
+pts,Proteína de soja texturizada,vegana,proteina_3,kg,brasilia,atacadao_sia,2026-12-25,,
+acucar,Açúcar refinado,base,,kg,cuiaba,atacadao_cuiaba,2026-12-25,5.39,Açúcar Da Barra Refinado 1kg
+arroz,Arroz branco,base,,kg,cuiaba,atacadao_cuiaba,2026-12-25,5.78,Arroz Branco Camil Tipo 1 5kg
+banana,Banana,base,,kg,cuiaba,atacadao_cuiaba,2026-12-25,4.94,Banana Nanica 18kg
+cafe,Café,base,,kg,cuiaba,atacadao_cuiaba,2026-12-25,43.8,Café Caboclo Tradicional Vácuo 500g
+feijao,Feijão carioca,base,,kg,cuiaba,atacadao_cuiaba,2026-12-25,6.79,Feijão Carioca Dona Dê Tipo 1 1kg
+macarrao,Macarrão de sêmola,base,,kg,cuiaba,atacadao_cuiaba,2026-12-25,4.5,Macarrão de Sêmola Safra Espaguete 500g
+oleo,Óleo de soja,base,,L,cuiaba,atacadao_cuiaba,2026-12-25,8.28,Óleo de Soja Liza 900ml
+tomate,Tomate,base,,kg,cuiaba,atacadao_cuiaba,2026-12-25,15.24,Tomate Salada 17Kg
+leite,Leite integral,comum,leite,L,cuiaba,atacadao_cuiaba,2026-12-25,6.39,Leite Longa Vida Italac Com tampa Integral 1L
+maionese,Maionese,comum,maionese,kg,cuiaba,atacadao_cuiaba,2026-12-25,47.46,Maionese Hellmann's Tradicional 335g
+carne_moida,Carne moída bovina,comum,proteina_1,kg,cuiaba,atacadao_cuiaba,2026-12-25,,
+frango,Peito de frango,comum,proteina_2,kg,cuiaba,atacadao_cuiaba,2026-12-25,18.5,Filé de Peito de Frango Seara Congelado 1kg
+ovos,Ovos,comum,proteina_3,kg,cuiaba,atacadao_cuiaba,2026-12-25,8.9,Ovo Branco Grande 20 un
+bebida_vegetal,Bebida vegetal,vegana,leite,L,cuiaba,atacadao_cuiaba,2026-12-25,16.67,Bebida de Amêndoa Cajueiro Nuts 1L
+maionese_vegana,Maionese vegana,vegana,maionese,kg,cuiaba,atacadao_cuiaba,2026-12-25,,
+lentilha,Lentilha,vegana,proteina_1,kg,cuiaba,atacadao_cuiaba,2026-12-25,32.37,Lentilha Pinduca 400g
+grao_de_bico,Grão-de-bico,vegana,proteina_2,kg,cuiaba,atacadao_cuiaba,2026-12-25,18.72,Grão de Bico Pinduca 400g
+pts,Proteína de soja texturizada,vegana,proteina_3,kg,cuiaba,atacadao_cuiaba,2026-12-25,,
 acucar,Açúcar refinado,base,,kg,cuiaba,comper_cuiaba,2026-12-18,5.69,Açúcar Refinado Da Barra 1Kg
 arroz,Arroz branco,base,,kg,cuiaba,comper_cuiaba,2026-12-18,5.9,Arroz Branco Tipo 1 Camil 5kg
 banana,Banana,base,,kg,cuiaba,comper_cuiaba,2026-12-18,13.9,Banana Prata In Natura Kg

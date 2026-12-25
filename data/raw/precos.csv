@@ -193,3 +193,174 @@ data,mercado,loja,item,produto_id,produto,preco,disponivel,quantidade
 2026-12-18,atacadao_sia,SIA,grao_de_bico,39242,Grão de Bico Yoki 400g,10.9,1,0.4
 2026-12-18,atacadao_sia,SIA,bebida_vegetal,20939,Bebida A Tal da Castanha Amêndoa 1L,21.99,1,1
 2026-12-18,atacadao_sia,SIA,bebida_vegetal,45330,Bebida de Amêndoa Cajueiro Nuts 1L,,0,1
+2026-12-25,atacadao_cuiaba,Tijucal,arroz,13743,Arroz Branco Camil Tipo 1 5kg,28.9,1,5.0
+2026-12-25,atacadao_cuiaba,Tijucal,arroz,14662,Arroz Prato Fino Agulhinha Tipo 1 5kg,34.9,1,5.0
+2026-12-25,atacadao_cuiaba,Tijucal,arroz,15022,Arroz Tio João Agulhinha - Tipo 1 5kg,32.9,1,5.0
+2026-12-25,atacadao_cuiaba,Tijucal,feijao,61755,Feijão Carioca Bulnez Tipo 1 1kg,6.99,1,1.0
+2026-12-25,atacadao_cuiaba,Tijucal,feijao,9818,Feijão Carioca Dona Dê Tipo 1 1kg,6.79,1,1.0
+2026-12-25,atacadao_cuiaba,Tijucal,feijao,10213,Feijão Carioca Urbano Tipo 1 1kg,8.69,1,1.0
+2026-12-25,atacadao_cuiaba,Tijucal,feijao,9792,Feijão Carioca Dacasa Tipo 1 1kg,6.99,1,1.0
+2026-12-25,atacadao_cuiaba,Tijucal,macarrao,2105,Macarrão de Sêmola Galo Espaguete 8 500g,4.39,1,0.5
+2026-12-25,atacadao_cuiaba,Tijucal,macarrao,2414,Macarrão de Sêmola Safra Espaguete 500g,2.25,1,0.5
+2026-12-25,atacadao_cuiaba,Tijucal,macarrao,2438,Macarrão de Sêmola Santa Amália Espaguete 500g,4.29,1,0.5
+2026-12-25,atacadao_cuiaba,Tijucal,macarrao,1969,Macarrão de Sêmola Dona Benta Espaguete 500g,4.59,1,0.5
+2026-12-25,atacadao_cuiaba,Tijucal,oleo,16349,Óleo de Soja Soya 900ml,7.99,1,0.9
+2026-12-25,atacadao_cuiaba,Tijucal,oleo,38477,Óleo de Soja Liza 900ml,7.45,1,0.9
+2026-12-25,atacadao_cuiaba,Tijucal,oleo,16293,Óleo de Soja Concórdia 900ml,7.79,1,0.9
+2026-12-25,atacadao_cuiaba,Tijucal,acucar,2371,Açúcar União Refinado 1kg,5.69,1,1.0
+2026-12-25,atacadao_cuiaba,Tijucal,acucar,1814,Açúcar Da Barra Refinado 1kg,5.39,1,1.0
+2026-12-25,atacadao_cuiaba,Tijucal,acucar,2053,Açúcar Itamarati Refinado 1kg,5.99,1,1.0
+2026-12-25,atacadao_cuiaba,Tijucal,cafe,3092,Café Pilão Vácuo 500g,23.5,1,0.5
+2026-12-25,atacadao_cuiaba,Tijucal,cafe,924,Café 3 Corações Tradicional - Vácuo 500g,23.9,1,0.5
+2026-12-25,atacadao_cuiaba,Tijucal,cafe,1294,Café Caboclo Tradicional Vácuo 500g,21.9,1,0.5
+2026-12-25,atacadao_cuiaba,Tijucal,banana,46552,Banana Nanica 18kg,89.0,1,18.0
+2026-12-25,atacadao_cuiaba,Tijucal,banana,41985,Banana Nanica Quilo,,0,0.15
+2026-12-25,atacadao_cuiaba,Tijucal,banana,41986,Banana Prata Quilo,,0,0.15
+2026-12-25,atacadao_cuiaba,Tijucal,tomate,42180,Tomate Salada 17Kg,259.0,1,17.0
+2026-12-25,atacadao_cuiaba,Tijucal,tomate,41994,Tomate Salada Quilo,,0,0.15
+2026-12-25,atacadao_cuiaba,Tijucal,tomate,42143,Tomate Italiano Quilo,,0,0.15
+2026-12-25,atacadao_cuiaba,Tijucal,carne_moida,8527,Carne Bovina Moída Friboi Congelada 500g,,0,0.5
+2026-12-25,atacadao_cuiaba,Tijucal,carne_moida,8500,Carne Bovina Moída Chuletão Congelada 500g,,0,0.5
+2026-12-25,atacadao_cuiaba,Tijucal,carne_moida,8607,Carne Bovina Moída Tudbom Congelada 500g,,0,0.5
+2026-12-25,atacadao_cuiaba,Tijucal,frango,11900,Filé de Peito de Frango Lar Congelado 1kg,18.9,1,1.0
+2026-12-25,atacadao_cuiaba,Tijucal,frango,12027,Filé de Peito de Frango Seara Congelado 1kg,18.5,1,1.0
+2026-12-25,atacadao_cuiaba,Tijucal,frango,11909,Filé de Peito de Frango Lar IQF Congelado 1kg,19.9,1,1.0
+2026-12-25,atacadao_cuiaba,Tijucal,frango,12015,Filé de Peito de Frango Zip Sadia Congelado 1kg,20.9,1,1.0
+2026-12-25,atacadao_cuiaba,Tijucal,frango,12044,Filé de Peito de Frango Super Frango Congelado 1kg,,0,1.0
+2026-12-25,atacadao_cuiaba,Tijucal,frango,12052,Filé de Peito de Frango Super Frango Congelado IQF 1kg,,0,1.0
+2026-12-25,atacadao_cuiaba,Tijucal,ovos,42131,Ovo Branco Grande Polpa 12 un,7.29,1,0.6
+2026-12-25,atacadao_cuiaba,Tijucal,ovos,42134,Ovo Vermelho Grande 12 un,8.89,1,0.6
+2026-12-25,atacadao_cuiaba,Tijucal,ovos,42162,Ovo Branco Grande 20 un,8.9,1,1.0
+2026-12-25,atacadao_cuiaba,Tijucal,ovos,42130,Ovo Branco Grande 30 un,16.9,1,1.5
+2026-12-25,atacadao_cuiaba,Tijucal,ovos,61641,Ovo Branco Grande Bulnez PVC 20 un,,0,1.0
+2026-12-25,atacadao_cuiaba,Tijucal,ovos,42194,Ovo Vermelho Galinhas Livres PVC 20 un,,0,1.0
+2026-12-25,atacadao_cuiaba,Tijucal,leite,32346,Leite Longa Vida Italac Com tampa Integral 1L,6.39,1,1.0
+2026-12-25,atacadao_cuiaba,Tijucal,leite,32839,Leite Longa Vida Piracanjuba Com tampa Integral 1L,6.99,1,1.0
+2026-12-25,atacadao_cuiaba,Tijucal,leite,32711,Leite Longa Vida Ninho Integral 1L,6.99,1,1.0
+2026-12-25,atacadao_cuiaba,Tijucal,maionese,4138,Maionese Hellmann's Tradicional 335g,15.9,1,0.335
+2026-12-25,atacadao_cuiaba,Tijucal,maionese,4191,Maionese Hellmann’s 250g,,0,0.25
+2026-12-25,atacadao_cuiaba,Tijucal,lentilha,61754,Lentilha Mika 400g,,0,0.4
+2026-12-25,atacadao_cuiaba,Tijucal,lentilha,63357,Lentilha Pinduca 400g,12.95,1,0.4
+2026-12-25,atacadao_cuiaba,Tijucal,lentilha,39239,Lentilha Yoki 400g,,0,0.4
+2026-12-25,atacadao_cuiaba,Tijucal,lentilha,33350,Lentilha Kicaldo 500g,,0,0.5
+2026-12-25,atacadao_cuiaba,Tijucal,grao_de_bico,59530,Grão de Bico Pinduca 400g,7.49,1,0.4
+2026-12-25,atacadao_cuiaba,Tijucal,grao_de_bico,62937,Grão de Bico Mika 400g,8.9,1,0.4
+2026-12-25,atacadao_cuiaba,Tijucal,grao_de_bico,40920,Grão de Bico Campilar 400g,9.99,1,0.4
+2026-12-25,atacadao_cuiaba,Tijucal,grao_de_bico,55139,Grão-de-Bico Kicaldo 500g,,0,0.5
+2026-12-25,atacadao_cuiaba,Tijucal,grao_de_bico,39242,Grão de Bico Yoki 400g,,0,0.4
+2026-12-25,atacadao_cuiaba,Tijucal,bebida_vegetal,20939,Bebida A Tal da Castanha Amêndoa 1L,,0,1.0
+2026-12-25,atacadao_cuiaba,Tijucal,bebida_vegetal,45330,Bebida de Amêndoa Cajueiro Nuts 1L,16.67,1,1.0
+2026-12-25,atacadao_asa_norte,Asa Norte,arroz,13743,Arroz Branco Camil Tipo 1 5kg,27.99,1,5.0
+2026-12-25,atacadao_asa_norte,Asa Norte,arroz,14662,Arroz Prato Fino Agulhinha Tipo 1 5kg,,0,5.0
+2026-12-25,atacadao_asa_norte,Asa Norte,arroz,15022,Arroz Tio João Agulhinha - Tipo 1 5kg,,0,5.0
+2026-12-25,atacadao_asa_norte,Asa Norte,feijao,61755,Feijão Carioca Bulnez Tipo 1 1kg,8.59,1,1.0
+2026-12-25,atacadao_asa_norte,Asa Norte,feijao,9818,Feijão Carioca Dona Dê Tipo 1 1kg,8.99,1,1.0
+2026-12-25,atacadao_asa_norte,Asa Norte,feijao,10213,Feijão Carioca Urbano Tipo 1 1kg,9.59,1,1.0
+2026-12-25,atacadao_asa_norte,Asa Norte,feijao,9792,Feijão Carioca Dacasa Tipo 1 1kg,,0,1.0
+2026-12-25,atacadao_asa_norte,Asa Norte,macarrao,2105,Macarrão de Sêmola Galo Espaguete 8 500g,4.29,1,0.5
+2026-12-25,atacadao_asa_norte,Asa Norte,macarrao,2414,Macarrão de Sêmola Safra Espaguete 500g,2.59,1,0.5
+2026-12-25,atacadao_asa_norte,Asa Norte,macarrao,2438,Macarrão de Sêmola Santa Amália Espaguete 500g,,0,0.5
+2026-12-25,atacadao_asa_norte,Asa Norte,macarrao,1969,Macarrão de Sêmola Dona Benta Espaguete 500g,,0,0.5
+2026-12-25,atacadao_asa_norte,Asa Norte,oleo,16349,Óleo de Soja Soya 900ml,7.99,1,0.9
+2026-12-25,atacadao_asa_norte,Asa Norte,oleo,38477,Óleo de Soja Liza 900ml,8.39,1,0.9
+2026-12-25,atacadao_asa_norte,Asa Norte,oleo,16293,Óleo de Soja Concórdia 900ml,,0,0.9
+2026-12-25,atacadao_asa_norte,Asa Norte,acucar,2371,Açúcar União Refinado 1kg,5.9,1,1.0
+2026-12-25,atacadao_asa_norte,Asa Norte,acucar,1814,Açúcar Da Barra Refinado 1kg,5.39,1,1.0
+2026-12-25,atacadao_asa_norte,Asa Norte,acucar,2053,Açúcar Itamarati Refinado 1kg,,0,1.0
+2026-12-25,atacadao_asa_norte,Asa Norte,cafe,3092,Café Pilão Vácuo 500g,31.99,1,0.5
+2026-12-25,atacadao_asa_norte,Asa Norte,cafe,924,Café 3 Corações Tradicional - Vácuo 500g,24.9,1,0.5
+2026-12-25,atacadao_asa_norte,Asa Norte,cafe,1294,Café Caboclo Tradicional Vácuo 500g,,0,0.5
+2026-12-25,atacadao_asa_norte,Asa Norte,banana,46552,Banana Nanica 18kg,72.0,1,18.0
+2026-12-25,atacadao_asa_norte,Asa Norte,banana,41985,Banana Nanica Quilo,,0,0.15
+2026-12-25,atacadao_asa_norte,Asa Norte,banana,41986,Banana Prata Quilo,,0,0.15
+2026-12-25,atacadao_asa_norte,Asa Norte,tomate,42180,Tomate Salada 17Kg,,0,17.0
+2026-12-25,atacadao_asa_norte,Asa Norte,tomate,41994,Tomate Salada Quilo,,0,0.15
+2026-12-25,atacadao_asa_norte,Asa Norte,tomate,42143,Tomate Italiano Quilo,,0,0.15
+2026-12-25,atacadao_asa_norte,Asa Norte,carne_moida,8527,Carne Bovina Moída Friboi Congelada 500g,15.9,1,0.5
+2026-12-25,atacadao_asa_norte,Asa Norte,carne_moida,8500,Carne Bovina Moída Chuletão Congelada 500g,9.9,1,0.5
+2026-12-25,atacadao_asa_norte,Asa Norte,carne_moida,8607,Carne Bovina Moída Tudbom Congelada 500g,14.9,1,0.5
+2026-12-25,atacadao_asa_norte,Asa Norte,frango,11900,Filé de Peito de Frango Lar Congelado 1kg,,0,1.0
+2026-12-25,atacadao_asa_norte,Asa Norte,frango,12027,Filé de Peito de Frango Seara Congelado 1kg,19.8,1,1.0
+2026-12-25,atacadao_asa_norte,Asa Norte,frango,11909,Filé de Peito de Frango Lar IQF Congelado 1kg,,0,1.0
+2026-12-25,atacadao_asa_norte,Asa Norte,frango,12015,Filé de Peito de Frango Zip Sadia Congelado 1kg,22.9,1,1.0
+2026-12-25,atacadao_asa_norte,Asa Norte,frango,12044,Filé de Peito de Frango Super Frango Congelado 1kg,18.99,1,1.0
+2026-12-25,atacadao_asa_norte,Asa Norte,frango,12052,Filé de Peito de Frango Super Frango Congelado IQF 1kg,18.99,1,1.0
+2026-12-25,atacadao_asa_norte,Asa Norte,ovos,42131,Ovo Branco Grande Polpa 12 un,,0,0.6
+2026-12-25,atacadao_asa_norte,Asa Norte,ovos,42134,Ovo Vermelho Grande 12 un,,0,0.6
+2026-12-25,atacadao_asa_norte,Asa Norte,ovos,42162,Ovo Branco Grande 20 un,10.9,1,1.0
+2026-12-25,atacadao_asa_norte,Asa Norte,ovos,42130,Ovo Branco Grande 30 un,15.59,1,1.5
+2026-12-25,atacadao_asa_norte,Asa Norte,ovos,61641,Ovo Branco Grande Bulnez PVC 20 un,11.9,1,1.0
+2026-12-25,atacadao_asa_norte,Asa Norte,ovos,42194,Ovo Vermelho Galinhas Livres PVC 20 un,12.59,1,1.0
+2026-12-25,atacadao_asa_norte,Asa Norte,leite,32346,Leite Longa Vida Italac Com tampa Integral 1L,5.49,1,1.0
+2026-12-25,atacadao_asa_norte,Asa Norte,leite,32839,Leite Longa Vida Piracanjuba Com tampa Integral 1L,5.69,1,1.0
+2026-12-25,atacadao_asa_norte,Asa Norte,leite,32711,Leite Longa Vida Ninho Integral 1L,5.49,1,1.0
+2026-12-25,atacadao_asa_norte,Asa Norte,maionese,4138,Maionese Hellmann's Tradicional 335g,14.5,1,0.335
+2026-12-25,atacadao_asa_norte,Asa Norte,maionese,4191,Maionese Hellmann’s 250g,9.5,1,0.25
+2026-12-25,atacadao_asa_norte,Asa Norte,lentilha,61754,Lentilha Mika 400g,,0,0.4
+2026-12-25,atacadao_asa_norte,Asa Norte,lentilha,63357,Lentilha Pinduca 400g,,0,0.4
+2026-12-25,atacadao_asa_norte,Asa Norte,lentilha,39239,Lentilha Yoki 400g,13.9,1,0.4
+2026-12-25,atacadao_asa_norte,Asa Norte,lentilha,33350,Lentilha Kicaldo 500g,11.49,1,0.5
+2026-12-25,atacadao_asa_norte,Asa Norte,grao_de_bico,59530,Grão de Bico Pinduca 400g,7.49,1,0.4
+2026-12-25,atacadao_asa_norte,Asa Norte,grao_de_bico,62937,Grão de Bico Mika 400g,8.99,1,0.4
+2026-12-25,atacadao_asa_norte,Asa Norte,grao_de_bico,40920,Grão de Bico Campilar 400g,,0,0.4
+2026-12-25,atacadao_asa_norte,Asa Norte,grao_de_bico,55139,Grão-de-Bico Kicaldo 500g,7.29,1,0.5
+2026-12-25,atacadao_asa_norte,Asa Norte,grao_de_bico,39242,Grão de Bico Yoki 400g,10.9,1,0.4
+2026-12-25,atacadao_asa_norte,Asa Norte,bebida_vegetal,20939,Bebida A Tal da Castanha Amêndoa 1L,21.99,1,1.0
+2026-12-25,atacadao_asa_norte,Asa Norte,bebida_vegetal,45330,Bebida de Amêndoa Cajueiro Nuts 1L,,0,1.0
+2026-12-25,atacadao_sia,SIA,arroz,13743,Arroz Branco Camil Tipo 1 5kg,,0,5.0
+2026-12-25,atacadao_sia,SIA,arroz,14662,Arroz Prato Fino Agulhinha Tipo 1 5kg,,0,5.0
+2026-12-25,atacadao_sia,SIA,arroz,15022,Arroz Tio João Agulhinha - Tipo 1 5kg,37.99,1,5.0
+2026-12-25,atacadao_sia,SIA,feijao,61755,Feijão Carioca Bulnez Tipo 1 1kg,,0,1.0
+2026-12-25,atacadao_sia,SIA,feijao,9818,Feijão Carioca Dona Dê Tipo 1 1kg,,0,1.0
+2026-12-25,atacadao_sia,SIA,feijao,10213,Feijão Carioca Urbano Tipo 1 1kg,,0,1.0
+2026-12-25,atacadao_sia,SIA,feijao,9792,Feijão Carioca Dacasa Tipo 1 1kg,,0,1.0
+2026-12-25,atacadao_sia,SIA,macarrao,2105,Macarrão de Sêmola Galo Espaguete 8 500g,,0,0.5
+2026-12-25,atacadao_sia,SIA,macarrao,2414,Macarrão de Sêmola Safra Espaguete 500g,,0,0.5
+2026-12-25,atacadao_sia,SIA,macarrao,2438,Macarrão de Sêmola Santa Amália Espaguete 500g,,0,0.5
+2026-12-25,atacadao_sia,SIA,macarrao,1969,Macarrão de Sêmola Dona Benta Espaguete 500g,,0,0.5
+2026-12-25,atacadao_sia,SIA,oleo,16349,Óleo de Soja Soya 900ml,,0,0.9
+2026-12-25,atacadao_sia,SIA,oleo,38477,Óleo de Soja Liza 900ml,,0,0.9
+2026-12-25,atacadao_sia,SIA,oleo,16293,Óleo de Soja Concórdia 900ml,,0,0.9
+2026-12-25,atacadao_sia,SIA,acucar,2371,Açúcar União Refinado 1kg,,0,1.0
+2026-12-25,atacadao_sia,SIA,acucar,1814,Açúcar Da Barra Refinado 1kg,,0,1.0
+2026-12-25,atacadao_sia,SIA,acucar,2053,Açúcar Itamarati Refinado 1kg,,0,1.0
+2026-12-25,atacadao_sia,SIA,cafe,3092,Café Pilão Vácuo 500g,,0,0.5
+2026-12-25,atacadao_sia,SIA,cafe,924,Café 3 Corações Tradicional - Vácuo 500g,24.9,1,0.5
+2026-12-25,atacadao_sia,SIA,cafe,1294,Café Caboclo Tradicional Vácuo 500g,,0,0.5
+2026-12-25,atacadao_sia,SIA,banana,46552,Banana Nanica 18kg,72.0,1,18.0
+2026-12-25,atacadao_sia,SIA,banana,41985,Banana Nanica Quilo,,0,0.15
+2026-12-25,atacadao_sia,SIA,banana,41986,Banana Prata Quilo,,0,0.15
+2026-12-25,atacadao_sia,SIA,tomate,42180,Tomate Salada 17Kg,,0,17.0
+2026-12-25,atacadao_sia,SIA,tomate,41994,Tomate Salada Quilo,,0,0.15
+2026-12-25,atacadao_sia,SIA,tomate,42143,Tomate Italiano Quilo,,0,0.15
+2026-12-25,atacadao_sia,SIA,carne_moida,8527,Carne Bovina Moída Friboi Congelada 500g,,0,0.5
+2026-12-25,atacadao_sia,SIA,carne_moida,8500,Carne Bovina Moída Chuletão Congelada 500g,9.9,1,0.5
+2026-12-25,atacadao_sia,SIA,carne_moida,8607,Carne Bovina Moída Tudbom Congelada 500g,,0,0.5
+2026-12-25,atacadao_sia,SIA,frango,11900,Filé de Peito de Frango Lar Congelado 1kg,,0,1.0
+2026-12-25,atacadao_sia,SIA,frango,12027,Filé de Peito de Frango Seara Congelado 1kg,,0,1.0
+2026-12-25,atacadao_sia,SIA,frango,11909,Filé de Peito de Frango Lar IQF Congelado 1kg,,0,1.0
+2026-12-25,atacadao_sia,SIA,frango,12015,Filé de Peito de Frango Zip Sadia Congelado 1kg,,0,1.0
+2026-12-25,atacadao_sia,SIA,frango,12044,Filé de Peito de Frango Super Frango Congelado 1kg,18.99,1,1.0
+2026-12-25,atacadao_sia,SIA,frango,12052,Filé de Peito de Frango Super Frango Congelado IQF 1kg,18.99,1,1.0
+2026-12-25,atacadao_sia,SIA,ovos,42131,Ovo Branco Grande Polpa 12 un,,0,0.6
+2026-12-25,atacadao_sia,SIA,ovos,42134,Ovo Vermelho Grande 12 un,,0,0.6
+2026-12-25,atacadao_sia,SIA,ovos,42162,Ovo Branco Grande 20 un,10.9,1,1.0
+2026-12-25,atacadao_sia,SIA,ovos,42130,Ovo Branco Grande 30 un,15.59,1,1.5
+2026-12-25,atacadao_sia,SIA,ovos,61641,Ovo Branco Grande Bulnez PVC 20 un,11.9,1,1.0
+2026-12-25,atacadao_sia,SIA,ovos,42194,Ovo Vermelho Galinhas Livres PVC 20 un,,0,1.0
+2026-12-25,atacadao_sia,SIA,leite,32346,Leite Longa Vida Italac Com tampa Integral 1L,,0,1.0
+2026-12-25,atacadao_sia,SIA,leite,32839,Leite Longa Vida Piracanjuba Com tampa Integral 1L,5.69,1,1.0
+2026-12-25,atacadao_sia,SIA,leite,32711,Leite Longa Vida Ninho Integral 1L,,0,1.0
+2026-12-25,atacadao_sia,SIA,maionese,4138,Maionese Hellmann's Tradicional 335g,,0,0.335
+2026-12-25,atacadao_sia,SIA,maionese,4191,Maionese Hellmann’s 250g,,0,0.25
+2026-12-25,atacadao_sia,SIA,lentilha,61754,Lentilha Mika 400g,,0,0.4
+2026-12-25,atacadao_sia,SIA,lentilha,63357,Lentilha Pinduca 400g,,0,0.4
+2026-12-25,atacadao_sia,SIA,lentilha,39239,Lentilha Yoki 400g,,0,0.4
+2026-12-25,atacadao_sia,SIA,lentilha,33350,Lentilha Kicaldo 500g,,0,0.5
+2026-12-25,atacadao_sia,SIA,grao_de_bico,59530,Grão de Bico Pinduca 400g,,0,0.4
+2026-12-25,atacadao_sia,SIA,grao_de_bico,62937,Grão de Bico Mika 400g,,0,0.4
+2026-12-25,atacadao_sia,SIA,grao_de_bico,40920,Grão de Bico Campilar 400g,,0,0.4
+2026-12-25,atacadao_sia,SIA,grao_de_bico,55139,Grão-de-Bico Kicaldo 500g,,0,0.5
+2026-12-25,atacadao_sia,SIA,grao_de_bico,39242,Grão de Bico Yoki 400g,,0,0.4
+2026-12-25,atacadao_sia,SIA,bebida_vegetal,20939,Bebida A Tal da Castanha Amêndoa 1L,21.99,1,1.0
+2026-12-25,atacadao_sia,SIA,bebida_vegetal,45330,Bebida de Amêndoa Cajueiro Nuts 1L,,0,1.0
