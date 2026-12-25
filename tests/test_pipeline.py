@@ -8,10 +8,29 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "etl"))
 import pipeline as pl  # noqa: E402
 
 
+PRIMEIRA = "2026-12-18"
+SEGUNDA = "2026-12-21"
+
+
 @pytest.fixture(scope="module")
-def saidas(tmp_path_factory):
+def raw(tmp_path_factory):
+    """Duas semanas de dados fixos, para os testes não dependerem do preço da semana:
+    a primeira coleta de verdade e uma segunda inventada, sem o Comper e com tudo 10% mais caro."""
+    pasta = tmp_path_factory.mktemp("raw")
+    for nome in ("precos.csv", "veganos_industrializados.csv"):
+        df = pd.read_csv(pl.RAW / nome, dtype={"produto_id": str}, keep_default_na=nome == "precos.csv")
+        primeira = df[df["data"] == PRIMEIRA]
+        segunda = primeira[primeira["mercado"] != "comper_cuiaba"].assign(data=SEGUNDA)
+        if "preco" in segunda:
+            segunda["preco"] = segunda["preco"] * 1.1
+        pd.concat([primeira, segunda]).to_csv(pasta / nome, index=False)
+    return pasta
+
+
+@pytest.fixture(scope="module")
+def saidas(raw, tmp_path_factory):
     con = pl.conectar(":memory:")
-    pl.carregar(con)
+    pl.carregar(con, raw)
     yield pl.exportar(con, tmp_path_factory.mktemp("processed"))
     con.close()
 
@@ -51,9 +70,9 @@ def test_vegano_entra_com_a_mesma_proteina(saidas):
 
 
 def test_mais_barato_usa_preco_por_kg(saidas):
-    # no Atacadão, o macarrão de R$ 2,15 (500 g) tem que ganhar: R$ 4,30 o quilo
+    # no Atacadão, o macarrão de R$ 2,15 (500 g) tem que ganhar: R$ 4,30 o quilo, ou R$ 4,73 na segunda semana
     itens = saidas["itens"].query("mercado == 'atacadao_cuiaba'").set_index("item")
-    assert itens.loc["macarrao", "preco_unit"] == pytest.approx(4.30)
+    assert itens.loc["macarrao", "preco_unit"] == pytest.approx(4.73)
 
 
 def test_produto_esgotado_nao_entra(saidas):
@@ -68,12 +87,14 @@ def test_par_incompleto_fica_fora_das_duas_cestas(saidas):
     assert not cestas["pares_lista"].str.contains("proteina_3").any()
 
 
-def test_cesta_soma_base_e_pares(saidas):
-    escopo = saidas["precos_por_escopo"].query("escopo == 'cuiaba'").set_index("item")["preco_unit"]
+@pytest.mark.parametrize("data", [PRIMEIRA, SEGUNDA])
+def test_cesta_soma_base_e_pares(saidas, data):
+    da_semana = "escopo == 'cuiaba' and data == @data"
+    escopo = saidas["precos_por_escopo"].query(da_semana).set_index("item")["preco_unit"]
     con = pl.conectar(":memory:")
     pl.carregar(con)
     q = pd.read_sql("SELECT * FROM v_quantidades", con).set_index("item")
-    linha = saidas["cestas"].query("escopo == 'cuiaba'").iloc[0]
+    linha = saidas["cestas"].query(da_semana).iloc[0]
     pares = linha.pares_lista.split(", ")
     usados = q[(q.cesta == "base") | q.par.isin(pares)]
     comum = sum(usados.loc[i, "qtd_mes"] * escopo[i] for i in usados[usados.cesta != "vegana"].index if i in escopo)
@@ -86,10 +107,12 @@ def test_consultas_tem_nome_e_terminam_em_select():
     assert all(b[-1].upper().startswith(("SELECT", "WITH")) for b in blocos.values())
 
 
-def test_trocas_explicam_a_diferenca_entre_as_cestas(saidas):
+@pytest.mark.parametrize("data", [PRIMEIRA, SEGUNDA])
+def test_trocas_explicam_a_diferenca_entre_as_cestas(saidas, data):
     # a base é igual nas duas cestas, então a diferença tem que ser a soma do que cada troca muda
-    pares = saidas["pares"].query("escopo == 'cuiaba'")
-    linha = saidas["cestas"].query("escopo == 'cuiaba'").iloc[0]
+    da_semana = "escopo == 'cuiaba' and data == @data"
+    pares = saidas["pares"].query(da_semana)
+    linha = saidas["cestas"].query(da_semana).iloc[0]
     usados = pares[pares.par.isin(linha.pares_lista.split(", "))]
     diferenca = (usados.vegano_mes - usados.comum_mes).sum()
     assert linha.cesta_vegana - linha.cesta_comum == pytest.approx(diferenca, abs=0.05)

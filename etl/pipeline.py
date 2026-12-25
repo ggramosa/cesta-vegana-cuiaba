@@ -81,7 +81,7 @@ def conectar(caminho: Path | str = DB) -> sqlite3.Connection:
     return sqlite3.connect(caminho)
 
 
-def carregar(con: sqlite3.Connection) -> None:
+def carregar(con: sqlite3.Connection, raw: Path = RAW) -> None:
     con.executescript((SQL / "schema.sql").read_text(encoding="utf-8"))
     itens = ler_itens()
     mercados = ler_mercados()
@@ -89,8 +89,8 @@ def carregar(con: sqlite3.Connection) -> None:
         "mercados": mercados,
         "itens": itens,
         "produtos": ler_produtos(itens),
-        "precos": ler_precos(itens, mercados),
-        "veganos_industrializados": ler_monitor(),
+        "precos": ler_precos(itens, mercados, raw / "precos.csv"),
+        "veganos_industrializados": ler_monitor(raw / "veganos_industrializados.csv"),
     }
     for nome, df in tabelas.items():
         df.to_sql(nome, con, if_exists="append", index=False)
