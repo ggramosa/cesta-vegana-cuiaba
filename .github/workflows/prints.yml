@@ -1,0 +1,20 @@
+name: prints
+# tira os prints do README a partir do site no ar. Roda só quando é chamado pela aba Actions.
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  prints:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          mkdir -p docs
+          foto() { npx -y playwright@1.56.1 screenshot --channel chrome --viewport-size=$1 --wait-for-timeout=6000 $2 docs/$3.png; }
+          foto 1100,1100 https://ggramosa.github.io/cesta-vegana-cuiaba/ painel
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs
+          git diff --cached --quiet || git commit -m "Atualiza os prints do README"
+          git push

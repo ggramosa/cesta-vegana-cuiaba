@@ -336,7 +336,8 @@ function desenhar(cidade) {
     box.append(svg);
     $('evo-explica').textContent = s.length === 1
       ? `Total das duas cestas com o melhor preço de ${nomeCidade}. A série começou em ${dataBR(s[0].data)} e ganha um ponto toda segunda-feira.`
-      : `Total das duas cestas com o melhor preço de ${nomeCidade} em cada coleta.`;
+      : `Total das duas cestas com o melhor preço de ${nomeCidade} em cada coleta.` +
+        (new Set(s.map(d => d.pares)).size > 1 ? ' O número de trocas muda de uma semana para outra, conforme o que está à venda, e isso também mexe no total.' : '');
   })();
 
   // o que não dá para comprar

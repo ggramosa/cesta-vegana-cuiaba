@@ -4,7 +4,9 @@ Todo mundo me pergunta se ser vegana não sai caro. Em vez de responder no achis
 
 Comecei só com Cuiabá e depois deixei o código servir para qualquer cidade: cada loja é uma linha em `config/mercados.csv`, e as contas são feitas por cidade.
 
-[Ver o painel](https://ggramosa.github.io/cesta-vegana-cuiaba/)
+**[Ver o painel](https://ggramosa.github.io/cesta-vegana-cuiaba/)**
+
+![Painel com o total das duas cestas e quanto cada troca muda no mês](docs/painel.png)
 
 Usei Python (requests e pandas) para a coleta e a limpeza, SQL para as análises e HTML/JavaScript puro para os gráficos. O GitHub Actions roda tudo sozinho toda semana.
 
