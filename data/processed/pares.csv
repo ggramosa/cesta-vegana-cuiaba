@@ -29,3 +29,16 @@ data,escopo,tipo,cidade,par,comum,vegano,unidade,comum_preco_unit,vegano_preco_u
 2026-12-25,atacadao_cuiaba,loja,cuiaba,proteina_2,Peito de frango,Grão-de-bico,kg,18.5,18.72,1.2,8.6,8.83,1.5,1.521,27.75,28.47
 2026-12-25,cuiaba,cidade,cuiaba,leite,Leite integral,Bebida vegetal,L,6.39,16.67,160.9,,,4.0,4.0,25.56,66.68
 2026-12-25,cuiaba,cidade,cuiaba,proteina_2,Peito de frango,Grão-de-bico,kg,18.5,18.72,1.2,8.6,8.83,1.5,1.521,27.75,28.47
+2026-12-28,atacadao_asa_norte,loja,brasilia,leite,Leite integral,Bebida vegetal,L,5.49,21.99,300.5,,,4.0,4.0,21.96,87.96
+2026-12-28,atacadao_asa_norte,loja,brasilia,proteina_1,Carne moída bovina,Lentilha,kg,19.8,22.98,16.1,9.9,9.91,1.5,1.293,29.7,29.71
+2026-12-28,atacadao_asa_norte,loja,brasilia,proteina_2,Peito de frango,Grão-de-bico,kg,18.99,14.58,-23.2,8.83,6.88,1.5,1.521,28.48,22.18
+2026-12-28,atacadao_sia,loja,brasilia,leite,Leite integral,Bebida vegetal,L,5.49,21.99,300.5,,,4.0,4.0,21.96,87.96
+2026-12-28,atacadao_sia,loja,brasilia,proteina_1,Carne moída bovina,Lentilha,kg,29.8,22.98,-22.9,14.9,9.91,1.5,1.293,44.7,29.71
+2026-12-28,atacadao_sia,loja,brasilia,proteina_2,Peito de frango,Grão-de-bico,kg,18.99,14.58,-23.2,8.83,6.88,1.5,1.521,28.48,22.18
+2026-12-28,brasilia,cidade,brasilia,leite,Leite integral,Bebida vegetal,L,5.49,21.99,300.5,,,4.0,4.0,21.96,87.96
+2026-12-28,brasilia,cidade,brasilia,proteina_1,Carne moída bovina,Lentilha,kg,19.8,22.98,16.1,9.9,9.91,1.5,1.293,29.7,29.71
+2026-12-28,brasilia,cidade,brasilia,proteina_2,Peito de frango,Grão-de-bico,kg,18.99,14.58,-23.2,8.83,6.88,1.5,1.521,28.48,22.18
+2026-12-28,atacadao_cuiaba,loja,cuiaba,leite,Leite integral,Bebida vegetal,L,5.75,16.67,189.9,,,4.0,4.0,23.0,66.68
+2026-12-28,atacadao_cuiaba,loja,cuiaba,proteina_2,Peito de frango,Grão-de-bico,kg,18.5,18.72,1.2,8.6,8.83,1.5,1.521,27.75,28.47
+2026-12-28,cuiaba,cidade,cuiaba,leite,Leite integral,Bebida vegetal,L,5.75,16.67,189.9,,,4.0,4.0,23.0,66.68
+2026-12-28,cuiaba,cidade,cuiaba,proteina_2,Peito de frango,Grão-de-bico,kg,18.5,18.72,1.2,8.6,8.83,1.5,1.521,27.75,28.47
